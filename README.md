@@ -27,8 +27,9 @@ Code uses a compact editor above the model and effort row. Chat uses a
 single prompt card and a smaller welcome layout for a new session. Both use a
 centered 768px reading column by default; Tern's **Chat width → Full width**
 still expands them to fit the pane. **Model** opens omp's model picker (`Alt+P`).
-**Effort** opens a separate list of levels for the current model. `/effort`
-also opens omp's built-in list, and `Shift+Tab` still cycles effort.
+The effort button shows the active level. Its popover is a single **Faster ↔
+Smarter** slider that snaps to levels supported by the active model. Use arrow
+keys to move it. `/effort` opens omp's built-in list, and `Shift+Tab` cycles effort.
 When viewing a subagent, omp's existing model/effort controls remain in use.
 An unsplit chat uses the window controls without a separate draggable pane
 header. Split panes keep Tern's own controls.
