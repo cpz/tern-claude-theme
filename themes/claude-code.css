@@ -1,0 +1,121 @@
+/* Tern translation of Claude Desktop 6.28899.6.0's Code appearance. */
+:root {
+	color-scheme: light;
+	--tv-bg: light-dark(#ffffff, #191919);
+	--tv-fg: light-dark(#222222, #efefef);
+	--tv-cur: var(--tv-fg);
+	--tv-cur-ink: var(--tv-bg);
+	--page: light-dark(#fafafa, #1f1f1f);
+	--panel: var(--tv-bg);
+	--topbar-bg: var(--page);
+	--ink: var(--tv-fg);
+	--t1: var(--ink);
+	--t2: light-dark(#595959, #c2c2c2);
+	--t3: light-dark(#6e6e6e, #a5a5a5);
+	--t4: light-dark(#757575, #959595);
+	--card: light-dark(#ffffff, #2e2e2e);
+	--raise: light-dark(#ededed, #383838);
+	--code-bg: light-dark(#f6f6f6, #222222);
+	--tbl-head: var(--code-bg);
+	--pop-bg: var(--card);
+	--accent: #d97757;
+	--accent-ink: light-dark(#974125, #efa58a);
+	--accent-fill: light-dark(#ad5033, #a94c30);
+	--ink-pen: var(--accent);
+	--ink-pen-fill: var(--accent-fill);
+	--a1: var(--accent);
+	--a2: var(--accent);
+	--grad-ink: #191919;
+	--ok: light-dark(#367144, #80bf8f);
+	--warn: light-dark(#8a5e1e, #dfb674);
+	--bad: light-dark(#a64042, #ef898d);
+	--live: var(--accent);
+	--ansi0: light-dark(#222222, #191919);
+	--ansi1: var(--bad);
+	--ansi2: var(--ok);
+	--ansi3: var(--warn);
+	--ansi4: light-dark(#305c9e, #8cb4f0);
+	--ansi5: light-dark(#80538e, #c79bd1);
+	--ansi6: light-dark(#287276, #79bdc1);
+	--ansi7: light-dark(#595959, #d6d6d6);
+	--ansi8: var(--t3);
+	--ansi9: light-dark(#922e30, #ffa1a1);
+	--ansi10: light-dark(#275d34, #a4d5a9);
+	--ansi11: light-dark(#73511d, #f1c98d);
+	--ansi12: light-dark(#244c85, #a4c7f5);
+	--ansi13: light-dark(#6f407e, #d9b3e3);
+	--ansi14: light-dark(#175c62, #a2d4d7);
+	--ansi15: light-dark(#ffffff, #efefef);
+	--tk-comment: var(--t3);
+	--tk-keyword: var(--ansi5);
+	--tk-function: var(--ansi4);
+	--tk-string: var(--ansi2);
+	--tk-number: var(--ansi3);
+	--tk-type: var(--ansi6);
+	--r-card: 12px;
+	--r-ctl: 8px;
+	--r-panel: 14px;
+	--claude-bubble: light-dark(#f0f0f0, #2a2a2a);
+	--claude-link: var(--ansi4);
+	--claude-measure: 736px;
+	--claude-serif: 'Anthropic Serif', Georgia, 'Times New Roman', serif;
+	--omp-mdHeading: var(--t1);
+	--omp-mdLink: var(--claude-link);
+	--omp-mdCode: var(--accent-ink);
+	--omp-thinkingText: var(--t3);
+	--omp-assistantMessageText: var(--t1);
+}
+
+#tabbar [role='tab'][aria-selected='true'] {
+	background: var(--raise);
+	border-radius: var(--r-ctl);
+	font-weight: 600;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] {
+	gap: 18px;
+	padding-top: 24px;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] > .sf {
+	max-width: var(--claude-measure);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+[data-surface='omp.session'] [data-role='omp.assistant'] .sf-md .md,
+[data-surface='omp.session'] .sf-md[data-role='omp.assistant'] .md {
+	font-family: var(--claude-serif);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+[data-surface='omp.session'] [data-role='omp.assistant'] .sf-md :is(code, pre),
+[data-surface='omp.session'] .sf-md[data-role='omp.assistant'] :is(code, pre) {
+	font-family: var(--mono);
+}
+
+[data-surface='omp.session'] [data-role='omp.user'] {
+	--msg-bubble: var(--claude-bubble);
+	--tc: var(--t1);
+}
+
+.sf-chat-reader[data-surface='omp.session'] .sf-card[data-role='omp.user'] {
+	background: transparent;
+	box-shadow: none;
+}
+
+.sf-chat-reader[data-surface='omp.session'] .sf-card[data-role='omp.user'] > .sf-card-body {
+	background: var(--claude-bubble);
+	border-radius: 16px;
+}
+
+.sf-dock[data-surface='omp.session'] .sf-editor[data-role^='omp.editor'] {
+	background: var(--card);
+	border-radius: var(--r-panel);
+	box-shadow: inset 0 0 0 1px var(--l3);
+}
+
+.sf-dock[data-surface='omp.session'] .sf-editor[data-role^='omp.editor']:focus-within {
+	box-shadow: inset 0 0 0 1px var(--accent);
+}
