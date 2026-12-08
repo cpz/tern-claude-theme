@@ -1,9 +1,10 @@
-/* Tern translation of Claude Desktop 6.28899.6.0's Code appearance. */
+/* Claude Desktop 6.28899.6.0 Code palette mapped onto Tern's surface tree. */
 :root {
 	color-scheme: light;
-	--tv-bg: light-dark(#ffffff, #191919);
+	--tv-bg: light-dark(#ffffff, #1a1a19);
 	--tv-fg: light-dark(#222222, #efefef);
 	--tv-cur: var(--tv-fg);
+	--tv-sel: light-dark(#0073e640, #0099ff4d);
 	--tv-cur-ink: var(--tv-bg);
 	--page: light-dark(#fafafa, #1f1f1f);
 	--panel: var(--tv-bg);
@@ -13,11 +14,13 @@
 	--t2: light-dark(#595959, #c2c2c2);
 	--t3: light-dark(#6e6e6e, #a5a5a5);
 	--t4: light-dark(#757575, #959595);
-	--card: light-dark(#ffffff, #2e2e2e);
-	--raise: light-dark(#ededed, #383838);
-	--code-bg: light-dark(#f6f6f6, #222222);
+	--card: light-dark(#ffffff, #1f1f1f);
+	--raise: light-dark(#f0f0f0, #343434);
+	--code-bg: var(--card);
 	--tbl-head: var(--code-bg);
-	--pop-bg: var(--card);
+	/* Tern's floating chrome reads --tn-pop directly, bypassing --pop-bg. */
+	--tn-pop: light-dark(#ffffff, #303030);
+	--pop-bg: var(--tn-pop);
 	--accent: #d97757;
 	--accent-ink: light-dark(#974125, #efa58a);
 	--accent-fill: light-dark(#ad5033, #a94c30);
@@ -34,9 +37,9 @@
 	--ansi1: var(--bad);
 	--ansi2: var(--ok);
 	--ansi3: var(--warn);
-	--ansi4: light-dark(#305c9e, #8cb4f0);
-	--ansi5: light-dark(#80538e, #c79bd1);
-	--ansi6: light-dark(#287276, #79bdc1);
+	--ansi4: light-dark(#0073e6, #0099ff);
+	--ansi5: light-dark(#8e6bd9, #b796ff);
+	--ansi6: light-dark(#0e6e53, #3bbd8c);
 	--ansi7: light-dark(#595959, #d6d6d6);
 	--ansi8: var(--t3);
 	--ansi9: light-dark(#922e30, #ffa1a1);
@@ -46,41 +49,110 @@
 	--ansi13: light-dark(#6f407e, #d9b3e3);
 	--ansi14: light-dark(#175c62, #a2d4d7);
 	--ansi15: light-dark(#ffffff, #efefef);
-	--tk-comment: var(--t3);
-	--tk-keyword: var(--ansi5);
-	--tk-function: var(--ansi4);
-	--tk-string: var(--ansi2);
-	--tk-number: var(--ansi3);
-	--tk-type: var(--ansi6);
+	/* Claude Light / Claude Dark editor tokens, separate from terminal ANSI. */
+	--claude-code-fg: light-dark(#14181f, #eaecf0);
+	--tk-comment: light-dark(#6e7687, #818898);
+	--tk-doc: var(--tk-comment);
+	--tk-keyword: light-dark(#8100c2, #cc7bf4);
+	--tk-function: light-dark(#0051c2, #70b8ff);
+	--tk-macro: var(--tk-function);
+	--tk-variable: light-dark(#b34a00, #fbad60);
+	--tk-property: light-dark(#b80a18, #f47b85);
+	--tk-string: light-dark(#008000, #9be963);
+	--tk-escape: light-dark(#078307, #96e35f);
+	--tk-number: light-dark(#007f80, #5eeded);
+	--tk-constant: var(--tk-number);
+	--tk-type: var(--tk-function);
+	--tk-tag: var(--tk-property);
+	--tk-heading: var(--tk-function);
+	--tk-link: var(--tk-function);
+	--tk-operator: var(--tk-keyword);
+	--tk-punct: light-dark(#2b303b, #d3d7de);
+	/* omp's native tool previews resolve these before the general syntax tokens. */
+	--omp-syntaxComment: var(--tk-comment);
+	--omp-syntaxKeyword: var(--tk-keyword);
+	--omp-syntaxFunction: var(--tk-function);
+	--omp-syntaxVariable: var(--tk-variable);
+	--omp-syntaxString: var(--tk-string);
+	--omp-syntaxNumber: var(--tk-number);
+	--omp-syntaxType: var(--tk-type);
+	--omp-syntaxOperator: var(--tk-operator);
+	--omp-syntaxPunctuation: var(--tk-punct);
 	--r-card: 12px;
 	--r-ctl: 8px;
 	--r-panel: 14px;
 	--claude-bubble: light-dark(#f0f0f0, #2a2a2a);
-	--claude-link: var(--ansi4);
-	--claude-measure: 736px;
+	--claude-divider: light-dark(#0000001f, #ffffff1f);
+	--claude-composer-ring: light-dark(#0000001f, #ffffff14);
+	--claude-link: light-dark(#184e95, #9fc5f4);
+	--claude-gutter: 16px;
 	--claude-serif: 'Anthropic Serif', Georgia, 'Times New Roman', serif;
 	--omp-mdHeading: var(--t1);
 	--omp-mdLink: var(--claude-link);
 	--omp-mdCode: var(--accent-ink);
+	--omp-mdCodeBlock: var(--claude-code-fg);
+	--omp-toolTitle: var(--t1);
+	--omp-toolOutput: var(--claude-code-fg);
 	--omp-thinkingText: var(--t3);
 	--omp-assistantMessageText: var(--t1);
 }
 
-#tabbar [role='tab'][aria-selected='true'] {
-	background: var(--raise);
-	border-radius: var(--r-ctl);
+/* Use an opaque material for sheets and menus, even in a translucent window. */
+:is(.pk-sheet, .pf.sheet, .sf-ov-card, .pop) {
+	background: var(--pop-bg);
+	backdrop-filter: none;
+}
+
+.pk-sheet .pk-selbar {
+	background: light-dark(#f0f0f0, #3f3f3f);
+}
+
+/* The rail contains Tern sessions; their existing tab rows are the chats. */
+html.tabs-v #sidebar {
+	background: var(--page);
+	box-shadow: inset -1px 0 var(--claude-divider);
+}
+
+html.tabs-v #sidebar .nav-group.g-sp-cur > .nav-head {
+	color: var(--t1);
 	font-weight: 600;
+}
+
+html.tabs-v #sidebar .nav-row {
+	border-radius: var(--r-ctl);
+}
+
+html.tabs-v #sidebar .nav-row.on {
+	background: var(--raise);
+}
+
+/* Use the whole chat pane for both the transcript and its input. */
+.sf-chat-reader[data-surface='omp.session'] {
+	--rd-measure: 100%;
+	--rd-composer: 100%;
 }
 
 .sf-main.sf-chat-reader[data-surface='omp.session'] {
 	gap: 18px;
 	padding-top: 24px;
+	padding-inline: var(--claude-gutter);
 }
 
-.sf-main.sf-chat-reader[data-surface='omp.session'] > .sf {
-	max-width: var(--claude-measure);
-	margin-left: auto;
-	margin-right: auto;
+.sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-col[data-role^='omp.editor'] {
+	width: calc(100% - 2 * var(--claude-gutter));
+	margin-inline: var(--claude-gutter);
+}
+
+/* Keep expanded activity and prose left-aligned without stretching their
+   contents to the full width of an ultrawide chat pane. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] :is(.sf-tool, .sf-work-head, .sf-work-line) {
+	align-self: flex-start;
+	max-width: min(100%, 1120px);
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] :is(.sf-work-head, .sf-work-line) {
+	color: var(--t3);
+	font-family: var(--sans);
 }
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md .md,
@@ -88,11 +160,20 @@
 	font-family: var(--claude-serif);
 	font-size: 16px;
 	line-height: 1.5;
+	max-width: 104ch;
 }
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md :is(code, pre),
 [data-surface='omp.session'] .sf-md[data-role='omp.assistant'] :is(code, pre) {
 	font-family: var(--mono);
+}
+
+[data-surface='omp.session'] :is(.sf-code-body, .sf-md pre) {
+	color: var(--claude-code-fg);
+}
+
+[data-surface='omp.session'] .sf-tool .sf-code {
+	background: var(--code-bg);
 }
 
 [data-surface='omp.session'] [data-role='omp.user'] {
@@ -110,12 +191,133 @@
 	border-radius: 16px;
 }
 
-.sf-dock[data-surface='omp.session'] .sf-editor[data-role^='omp.editor'] {
-	background: var(--card);
-	border-radius: var(--r-panel);
-	box-shadow: inset 0 0 0 1px var(--l3);
+/* Clip the frame paint, not the editor or its floating context meter.
+   The native rounded box paint produces straight side bands in Tern. */
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor'] {
+	--claude-composer-line: var(--claude-composer-ring);
+	position: relative;
+	isolation: isolate;
+	background: transparent;
+	border-radius: 0;
+	box-shadow: none;
 }
 
-.sf-dock[data-surface='omp.session'] .sf-editor[data-role^='omp.editor']:focus-within {
-	box-shadow: inset 0 0 0 1px var(--accent);
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']:has(.sf-editor.focused) {
+	--claude-composer-line: var(--l4);
+}
+
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::before,
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::before {
+	inset: 0;
+	z-index: -2;
+	background: var(--claude-composer-line);
+	clip-path: inset(0 round var(--r-panel));
+}
+
+.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::after {
+	inset: 1px;
+	z-index: -1;
+	background: var(--card);
+	clip-path: inset(0 round calc(var(--r-panel) - 1px));
+}
+
+/* Claude Code puts a brand-colored Send or ghost Stop after the model. */
+[data-role='omp.composer.bar'] > [data-role='omp.composer.model'] {
+	order: 1;
+	border-radius: var(--r-ctl);
+	background: transparent;
+	box-shadow: none;
+}
+
+[data-role='omp.composer.bar'] > [data-role='omp.composer.model']:hover {
+	background: var(--raise);
+}
+
+[data-role='omp.composer.bar'] > :is([data-role='omp.composer.send'], [data-role='omp.composer.stop']) {
+	order: 2;
+	margin-left: 0;
+}
+
+[data-role='omp.composer.bar'] :is([data-role='omp.composer.send'] > .kbd, [data-role='omp.composer.stop']) {
+	position: relative;
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	border-radius: var(--r-ctl);
+	font-size: 0;
+	box-shadow: none;
+}
+
+[data-role='omp.composer.bar'] [data-role='omp.composer.send'] > .kbd {
+	color: var(--t4);
+	background: var(--raise);
+}
+
+[data-role='omp.composer.bar'] [data-role='omp.composer.send'] > .kbd::after {
+	content: "↑";
+	position: absolute;
+	inset: 0;
+	font: 600 18px/32px var(--sans);
+	text-align: center;
+	pointer-events: none;
+}
+
+.sf-col[data-role^='omp.editor']:has(.sf-editor:not(.empty)) [data-role='omp.composer.send'] > .kbd {
+	color: #ffffff;
+	background: #c6613f;
+}
+
+.sf-col[data-role^='omp.editor']:has(.sf-editor:not(.empty)) [data-role='omp.composer.send']:hover > .kbd {
+	background: var(--accent);
+}
+
+[data-role='omp.composer.bar'] [data-role='omp.composer.stop'] {
+	color: var(--t2);
+	background: transparent;
+}
+
+[data-role='omp.composer.bar'] [data-role='omp.composer.stop']:hover {
+	color: var(--t1);
+	background: var(--raise);
+}
+
+[data-role='omp.composer.bar'] [data-role='omp.composer.stop']::before {
+	inset: 0;
+	margin: auto;
+	background: currentColor;
+	pointer-events: none;
+}
+
+.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level] {
+	order: 1;
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 4px;
+	width: auto;
+	height: 22px;
+	padding: 0 6px;
+	border-radius: 6px;
+	background: var(--raise);
+	color: var(--t2);
+}
+
+.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level] > svg {
+	flex-shrink: 0;
+	width: 13px;
+	height: 13px;
+}
+
+.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level]::after {
+	content: attr(data-level);
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: capitalize;
+	white-space: nowrap;
 }
