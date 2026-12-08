@@ -1,7 +1,7 @@
 /* Claude Desktop 6.28899.6.0 Code palette mapped onto Tern's surface tree. */
 :root {
 	color-scheme: light;
-	--tv-bg: light-dark(#ffffff, #1a1a19);
+	--tv-bg: light-dark(#ffffff, #191919);
 	--tv-fg: light-dark(#222222, #efefef);
 	--tv-cur: var(--tv-fg);
 	--tv-sel: light-dark(#0073e640, #0099ff4d);
@@ -81,12 +81,18 @@
 	--r-card: 12px;
 	--r-ctl: 8px;
 	--r-panel: 14px;
-	--claude-bubble: light-dark(#f0f0f0, #2a2a2a);
+	--claude-bubble: light-dark(#f4f4f4, #252525);
 	--claude-divider: light-dark(#0000001f, #ffffff1f);
-	--claude-composer-ring: light-dark(#0000001f, #ffffff14);
+	--claude-composer-ring: light-dark(#dddddd, #404040);
+	--claude-composer-fill: light-dark(#ffffff, #303030);
+	--claude-composer-radius: 14px;
+	--claude-toolbar-outset: 36px;
+	--claude-chat-measure: 768px;
+	--claude-home-measure: var(--claude-chat-measure);
 	--claude-link: light-dark(#184e95, #9fc5f4);
 	--claude-gutter: 16px;
-	--claude-serif: 'Anthropic Serif', Georgia, 'Times New Roman', serif;
+	--sans: 'anthropic-sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	--claude-serif: 'anthropic-serif', Georgia, 'Times New Roman', serif;
 	--omp-mdHeading: var(--t1);
 	--omp-mdLink: var(--claude-link);
 	--omp-mdCode: var(--accent-ink);
@@ -123,11 +129,132 @@ html.tabs-v #sidebar .nav-row {
 }
 
 html.tabs-v #sidebar .nav-row.on {
+	background: light-dark(#e9e9e9, #404040);
+}
+
+/* Use Tern's actual tab, filter, account and settings controls in the rail. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	--vt-w: 284px;
+}
+
+@media (max-width: 900px) {
+	html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+		--vt-w: 236px;
+	}
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar {
+	padding-top: 81px;
+	padding-bottom: 52px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 44px;
+	height: 1px;
+	background: var(--claude-divider);
+	pointer-events: none;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar .tn-vt-find {
+	order: -1;
+	margin: 0 4px 4px 0;
+	background: transparent;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar .tn-vt-find:focus-within {
 	background: var(--raise);
 }
 
-/* Use the whole chat pane for both the transcript and its input. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar nav.tn-vt::before {
+	content: "Projects";
+	display: block;
+	padding: 14px 6px 6px;
+	font: 500 12px/18px var(--sans);
+	color: var(--t3);
+	pointer-events: none;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab {
+	display: none;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-add {
+	position: fixed;
+	top: 42px;
+	left: 10px;
+	width: calc(var(--vt-w) - 20px);
+	height: 32px;
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 0 10px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(.sf-main.sf-fresh[data-surface='omp.session']) #tabbar .tb-add {
+	background: light-dark(#e9e9e9, #404040);
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-add::after {
+	content: "New";
+	font: 500 14px/1 var(--sans);
+	pointer-events: none;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar :is(.tb-files, .tn-ib-badge, .tb-set) {
+	position: fixed;
+	bottom: 7px;
+	left: calc(var(--vt-w) - var(--claude-footer-offset, 40px));
+	width: 32px;
+	height: 30px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-files {
+	--claude-footer-offset: 108px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-ib-badge {
+	--claude-footer-offset: 74px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar button.tn-peers {
+	position: fixed;
+	bottom: 7px;
+	left: 12px;
+	width: calc(var(--vt-w) - 130px);
+	height: 30px;
+	margin: 0;
+	justify-content: flex-start;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
+	display: block;
+	min-width: 0;
+	margin-left: 8px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* A lone chat uses the window chrome; keep pane controls in actual splits. */
+.tn-pane.lone:not(.pip, .glimpse):has(> .tn-body .sf-main.sf-chat-reader[data-surface='omp.session']) > :is(.tn-head, .tn-grip) {
+	display: none;
+}
+
+/* The window stays wide; its reading column follows the selected chat width. */
 .sf-chat-reader[data-surface='omp.session'] {
+	--rd-measure: var(--claude-chat-measure);
+	--rd-composer: var(--claude-chat-measure);
+}
+
+.sf-chat-reader.sf-fresh[data-surface='omp.session'] {
+	--rd-measure: var(--claude-home-measure);
+	--rd-composer: var(--claude-home-measure);
+	--rd-aurora: transparent, transparent;
+	--rd-omp: transparent, transparent, transparent, transparent;
+}
+
+.sf-chat-reader.sf-width-full[data-surface='omp.session'] {
 	--rd-measure: 100%;
 	--rd-composer: 100%;
 }
@@ -138,16 +265,43 @@ html.tabs-v #sidebar .nav-row.on {
 	padding-inline: var(--claude-gutter);
 }
 
+/* The welcome card also holds the live dock slot. Remove the ornaments,
+   not the slot that positions the empty composer. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] :is([data-role='omp.welcome.lockup'], [data-role='omp.welcome.tip']),
+.sf-main.sf-chat-reader[data-surface='omp.session'] [data-role='omp.welcome']:not(:has(.sf-slot.open, .sf-act)) {
+	display: none;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] .sf-slot {
+	opacity: 0;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] .sf-slot::before,
+.sf-main.sf-chat-reader[data-surface='omp.session'] .sf-slot::after {
+	content: none;
+	background-image: none;
+	animation: none;
+}
+
 .sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-col[data-role^='omp.editor'] {
-	width: calc(100% - 2 * var(--claude-gutter));
-	margin-inline: var(--claude-gutter);
+	width: min(calc(100% - 2 * var(--claude-gutter)), var(--rd-composer));
+	margin-inline: auto;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session']:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
+	padding: 12px 8px 8px 12px;
+	gap: 6px;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session']:not(.sf-fresh, .sf-folded) .sf-col[data-role^='omp.editor'] {
+	--claude-frame-bottom: var(--claude-toolbar-outset);
 }
 
 /* Keep expanded activity and prose left-aligned without stretching their
    contents to the full width of an ultrawide chat pane. */
 .sf-main.sf-chat-reader[data-surface='omp.session'] :is(.sf-tool, .sf-work-head, .sf-work-line) {
-	align-self: flex-start;
-	max-width: min(100%, 1120px);
+	align-self: center;
+	max-width: min(100%, var(--rd-measure), 1120px);
 }
 
 .sf-main.sf-chat-reader[data-surface='omp.session'] :is(.sf-work-head, .sf-work-line) {
@@ -157,10 +311,11 @@ html.tabs-v #sidebar .nav-row.on {
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md .md,
 [data-surface='omp.session'] .sf-md[data-role='omp.assistant'] .md {
-	font-family: var(--claude-serif);
-	font-size: 16px;
-	line-height: 1.5;
+	font-family: var(--sans);
+	font-size: 15px;
+	line-height: 1.45;
 	max-width: 104ch;
+	padding-inline: 16px;
 }
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md :is(code, pre),
@@ -184,11 +339,17 @@ html.tabs-v #sidebar .nav-row.on {
 .sf-chat-reader[data-surface='omp.session'] .sf-card[data-role='omp.user'] {
 	background: transparent;
 	box-shadow: none;
+	padding-inline: 16px;
 }
 
 .sf-chat-reader[data-surface='omp.session'] .sf-card[data-role='omp.user'] > .sf-card-body {
+	max-width: min(85%, 600px);
+	padding: 10px 14px;
+	border-radius: 12px;
 	background: var(--claude-bubble);
-	border-radius: 16px;
+	font-family: var(--sans);
+	font-size: 14px;
+	line-height: 1.45;
 }
 
 /* Clip the frame paint, not the editor or its floating context meter.
@@ -199,11 +360,9 @@ html.tabs-v #sidebar .nav-row.on {
 	isolation: isolate;
 	background: transparent;
 	border-radius: 0;
+	backdrop-filter: none;
+	-stencil-rim: none;
 	box-shadow: none;
-}
-
-.sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']:has(.sf-editor.focused) {
-	--claude-composer-line: var(--l4);
 }
 
 .sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::before,
@@ -214,17 +373,19 @@ html.tabs-v #sidebar .nav-row.on {
 }
 
 .sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::before {
-	inset: 0;
+	inset: 0 0 var(--claude-frame-bottom, 0px);
 	z-index: -2;
 	background: var(--claude-composer-line);
-	clip-path: inset(0 round var(--r-panel));
+	filter: none;
+	animation: none;
+	clip-path: inset(0 round var(--claude-composer-radius));
 }
 
 .sf-dock[data-surface='omp.session'] .sf-col[data-role^='omp.editor']::after {
-	inset: 1px;
+	inset: 1px 1px calc(var(--claude-frame-bottom, 0px) + 1px);
 	z-index: -1;
-	background: var(--card);
-	clip-path: inset(0 round calc(var(--r-panel) - 1px));
+	background: var(--claude-composer-fill);
+	clip-path: inset(0 round calc(var(--claude-composer-radius) - 1px));
 }
 
 /* Claude Code puts a brand-colored Send or ghost Stop after the model. */
@@ -237,6 +398,112 @@ html.tabs-v #sidebar .nav-row.on {
 
 [data-role='omp.composer.bar'] > [data-role='omp.composer.model']:hover {
 	background: var(--raise);
+}
+
+.sf-dock[data-surface='omp.session'] [data-role='claude.effort'] {
+	width: 72px;
+	min-height: 28px;
+	padding-inline: 6px;
+	gap: 4px;
+	margin-inline-start: auto;
+	border-radius: var(--r-ctl);
+	color: var(--t2);
+}
+
+.sf-dock[data-surface='omp.session'] [data-role='claude.effort']:hover {
+	color: var(--t1);
+	background: var(--raise);
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
+	position: relative;
+	z-index: 1;
+	width: min(calc(100% - 2 * var(--claude-gutter)), var(--rd-composer));
+	height: 0;
+	margin: -4px auto 0;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='claude.effort'] {
+	position: absolute;
+	right: calc(44px + var(--claude-effort-inset, 0px));
+	bottom: calc(20px + var(--claude-effort-drop, 0px));
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session']:has([data-role='claude.effort']):has(.sf-effort[data-level]) [data-role='omp.composer.bar'] > :is([data-role='omp.composer.send'], [data-role='omp.composer.stop']) {
+	margin-left: 78px;
+}
+
+.sf-dock[data-surface='omp.session']:has([data-role='claude.effort']) [data-role='omp.composer.model'] > [data-role='omp.composer.model.effort'],
+.sf-dock[data-surface='omp.session']:has([data-role='claude.effort']) [data-role='omp.composer.bar'] > [data-role='omp.composer.effort'],
+.tn-pane:has([data-role='claude.effort']) .sf-picker.at-composer .pk-level {
+	display: none;
+}
+
+.sf-dock:has([data-role='omp.composer.bar']):not(:has(.sf-effort[data-level])) [data-role='claude.effort'] {
+	display: none;
+}
+
+.sf-dock [data-role='claude.effort']::after {
+	content: "⌄";
+	color: var(--t3);
+	pointer-events: none;
+}
+
+/* Without the extension (or while viewing a subagent), keep the combined picker. */
+[data-role='omp.composer.bar'] > [data-role='omp.composer.model'] > .sf-icon {
+	order: 2;
+}
+
+.sf-layer[data-surface='omp.session'] :is(
+	.sf-picker.at-composer:has(.pk-level),
+	.sf-picker.no-query:has(.pk-title[title='Thinking level'])
+) .pk-sheet {
+	border-radius: 12px;
+	-stencil-rim: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker:has(.pk-title[title='Effort']) .pk-sheet {
+	max-width: min(320px, calc(100% - 24px));
+	border-radius: 12px;
+	-stencil-rim: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-level {
+	border-top: 1px solid var(--claude-divider);
+	box-shadow: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-l.ic {
+	align-items: center;
+	gap: 6px;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-l.ic::after {
+	content: "Effort";
+	color: var(--t2);
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-track {
+	background: var(--raise);
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-fill {
+	background: color-mix(in srgb, var(--accent) 25%, var(--pop-bg));
+	box-shadow: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-glow {
+	display: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-chip {
+	background: var(--pop-bg);
+	backdrop-filter: none;
+	box-shadow: none;
+}
+
+.sf-layer[data-surface='omp.session'] .sf-picker.at-composer .pk-lv-name {
+	color: var(--t1);
 }
 
 [data-role='omp.composer.bar'] > :is([data-role='omp.composer.send'], [data-role='omp.composer.stop']) {
@@ -294,7 +561,7 @@ html.tabs-v #sidebar .nav-row.on {
 	pointer-events: none;
 }
 
-.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level] {
+[data-role='omp.composer.model'] > .sf-effort.sf-act[data-level] {
 	order: 1;
 	display: inline-flex;
 	align-items: center;
@@ -302,19 +569,18 @@ html.tabs-v #sidebar .nav-row.on {
 	gap: 4px;
 	width: auto;
 	height: 22px;
-	padding: 0 6px;
-	border-radius: 6px;
-	background: var(--raise);
-	color: var(--t2);
+	padding: 0 2px 0 5px;
+	color: var(--t3);
+	pointer-events: none;
 }
 
-.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level] > svg {
+[data-role='omp.composer.model'] > .sf-effort.sf-act[data-level] > svg {
 	flex-shrink: 0;
 	width: 13px;
 	height: 13px;
 }
 
-.sf-dock[data-surface='omp.session'] .sf-effort.sf-act[data-level]::after {
+[data-role='omp.composer.model'] > .sf-effort.sf-act[data-level]::after {
 	content: attr(data-level);
 	font-size: 11px;
 	font-weight: 500;

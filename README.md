@@ -1,35 +1,41 @@
 # Claude Desktop-inspired theme for Tern
 
-Two opt-in CSS themes for Tern: `claude-code` (light) and `claude-code-dark` (dark). Both keep Tern's native controls and do not depend on Claude Desktop being installed.
+Claude Code and Chat presets for Tern, each in light and dark. They use Tern's native controls and do not require Claude Desktop.
 
 Run from this checkout with PowerShell 7 or later:
 
 ```powershell
-pwsh -NoProfile -File ./Install.ps1
+pwsh -NoProfile -File ./Install.ps1                    # Code
+pwsh -NoProfile -File ./Install.ps1 -Workspace Chat    # Chat and Home
 ```
 
 Restart Tern or run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux).
-The installer selects both Claude palettes, Rail, side tabs and Reader, and
+The installer selects both palettes for the chosen workspace, Rail, side tabs and Reader, and
 folds work and reasoning. It preserves unrelated settings and the choice of
-system, light or dark appearance. It honors `TERN_CONFIG_DIR`; pass `-ConfigDir`
-to target a different installation explicitly.
+system, light or dark appearance. It also installs the Effort UI extension in
+the default omp profile. For a different profile, pass `-OmpAgentDir`; `-ConfigDir`
+overrides `TERN_CONFIG_DIR`. Restart existing omp sessions to load the extension.
 
 In the rail, **Projects** are Tern sessions, and the rows inside each session
 are its chats/tabs. **Switch session** (`Ctrl+Shift+Space` on Windows/Linux,
 `Ctrl+Cmd+K` on macOS) and **New session** are the native project actions.
-The theme uses the existing session headers, without adding or renaming projects.
+The rail keeps the real New tab button and tab filter, without duplicating
+the current project's name above New. The Stencil account button (when
+present), Files, Inbox, and Settings sit at the bottom.
 
-In Reader, the transcript and composer span the chat pane with matching side
-gutters. Prose and expanded activity stay left-aligned instead of stretching
-on ultrawide windows.
-
-The composer keeps omp's actions. The model picker and effort sit to the left
-of Claude Code's arrow-shaped Send and ghost Stop. Click the model name
-(`Alt+P` by default) or the effort label (`Shift+Tab`) to change them.
+Code uses a compact editor above the model and effort row. Chat uses a
+single prompt card and a smaller welcome layout for a new session. Both use a
+centered 768px reading column by default; Tern's **Chat width → Full width**
+still expands them to fit the pane. **Model** opens omp's model picker (`Alt+P`).
+**Effort** opens a separate list of levels for the current model. `/effort`
+also opens omp's built-in list, and `Shift+Tab` still cycles effort.
+When viewing a subagent, omp's existing model/effort controls remain in use.
+An unsplit chat uses the window controls without a separate draggable pane
+header. Split panes keep Tern's own controls.
 
 The theme also gives model selection (including first-run setup), Settings and
 context menus an opaque surface that matches the selected appearance.
 
-The visual reference is the installed Windows Claude Desktop **6.28899.6.0** renderer. The shell uses the Code workspace's surfaces and clay accent, and the composer and response typography follow its 14px radius and 16px / 1.5 metrics. Code blocks and omp tool previews share the built-in **Claude Light / Claude Dark** syntax colors instead of inheriting omp's base theme. Anthropic Serif is used only if available locally; Georgia/Times are fallbacks. Tern's controls use different markup, so this is a port, not a direct import of the app bundle. No original app assets are included in this repository.
+The visual references are Claude Desktop's Code, Chat, and Home screens and the installed Windows renderer. Code blocks and omp tool previews share the built-in **Claude Light / Claude Dark** syntax colors instead of inheriting omp's base theme. The theme uses Anthropic fonts if present locally and system fallbacks otherwise. Tern's controls use different markup, so this is a port, not a direct import of the app bundle. No original app assets are included in this repository.
 
 Not affiliated with Anthropic or Stencil. See [Tern custom themes](https://docs.stencil.so/tern/guides/themes.md).

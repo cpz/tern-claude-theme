@@ -1,6 +1,10 @@
 #Requires -Version 7.0
 [CmdletBinding()]
-param([string] $ConfigDir = $env:TERN_CONFIG_DIR)
+param(
+    [string] $ConfigDir = $env:TERN_CONFIG_DIR,
+    [ValidateSet('Code', 'Chat')] [string] $Workspace = 'Code',
+    [string] $OmpAgentDir
+)
 
 $ErrorActionPreference = 'Stop'
 if (-not $ConfigDir) {
@@ -19,9 +23,10 @@ if (Test-Path -LiteralPath $settingsFile -PathType Leaf) {
     }
 }
 
+$theme = "claude-$($Workspace.ToLowerInvariant())"
 $preset = [ordered]@{
-    theme_light = 'claude-code'
-    theme_dark = 'claude-code-dark'
+    theme_light = $theme
+    theme_dark = "$theme-dark"
     layout = 'Rail'
     tabs = 'Vertical'
     surface_chat = 'Reader'
@@ -38,9 +43,17 @@ foreach ($key in $preset.Keys) {
 
 $themeDir = Join-Path $ConfigDir 'themes'
 [IO.Directory]::CreateDirectory($themeDir) | Out-Null
-foreach ($file in 'claude-code.css', 'claude-code-dark.css') {
+foreach ($file in 'claude-code.css', 'claude-code-dark.css', 'claude-chat.css', 'claude-chat-dark.css') {
     [IO.File]::Copy((Join-Path $PSScriptRoot "themes/$file"), (Join-Path $themeDir $file), $true)
 }
+if (-not $OmpAgentDir) {
+    if ($env:PI_CODING_AGENT_DIR) { $OmpAgentDir = $env:PI_CODING_AGENT_DIR }
+    elseif ($env:PI_CONFIG_DIR) { $OmpAgentDir = Join-Path $env:PI_CONFIG_DIR 'agent' }
+    else { $OmpAgentDir = Join-Path $HOME '.omp/agent' }
+}
+$extensionDir = Join-Path $OmpAgentDir 'extensions'
+[IO.Directory]::CreateDirectory($extensionDir) | Out-Null
+[IO.File]::Copy((Join-Path $PSScriptRoot 'claude-effort.ts'), (Join-Path $extensionDir 'tern-claude-effort.ts'), $true)
 if ($changed) {
     $temporary = Join-Path $ConfigDir ('.claude-theme-' + [Guid]::NewGuid().ToString('N') + '.json')
     try {
@@ -52,4 +65,4 @@ if ($changed) {
         if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) }
     }
 }
-Write-Output "Installed Claude themes and workspace settings in $ConfigDir. Restart Tern or run Reload settings."
+Write-Output "Installed Claude $Workspace themes and workspace settings in $ConfigDir. Restart Tern or run Reload settings."

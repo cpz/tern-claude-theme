@@ -1,0 +1,95 @@
+@import "claude-code";
+
+:root {
+	--claude-home-measure: 672px;
+	--claude-composer-radius: 20px;
+	--claude-toolbar-outset: 0px;
+	--claude-home-drop: clamp(0px, calc((100vh - 520px) * 0.3), 88px);
+	--claude-effort-inset: 4px;
+	--claude-effort-drop: 2px;
+	--claude-project-row: 38px;
+}
+
+/* The heading uses the welcome card's own dock slot, not a second composer. */
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin: 0 auto 18px;
+	transform: translateY(var(--claude-home-drop));
+}
+
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] > * {
+	display: none;
+}
+
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::before {
+	content: "✺";
+	font: 36px/1 'Segoe UI Symbol', var(--sans);
+	color: var(--accent);
+}
+
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::after {
+	content: "You’re here!";
+	font: 40px/1.2 var(--claude-serif);
+	color: var(--t1);
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session']:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
+	padding: 14px 12px 10px 16px;
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session']:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
+	transform: translateY(var(--claude-home-drop));
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
+	transform: translateY(var(--claude-home-drop));
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session']:has(.sf-col[data-role='omp.editor'] .sf-place) {
+	--claude-effort-drop: calc(2px + var(--claude-project-row));
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.composer.context']:not([data-level='warn'], [data-level='bad']) {
+	opacity: 0;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-col[data-role^='omp.editor']:hover [data-role='omp.composer.context'],
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.composer.context']:focus-visible {
+	opacity: 1;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session']:not(.sf-folded) .sf-editor {
+	min-height: 32px;
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] .sf-editor {
+	min-height: 52px;
+}
+
+/* Keep Tern's actual folder indicator in the separate Home project row. */
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] .sf-col[data-role='omp.editor']:has(.sf-place) {
+	padding-bottom: calc(10px + var(--claude-project-row));
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] .sf-col[data-role='omp.editor']:has(.sf-place)::after {
+	background: linear-gradient(to bottom,
+		var(--claude-composer-fill) calc(100% - var(--claude-project-row) - 1px),
+		var(--claude-composer-line) calc(100% - var(--claude-project-row) - 1px),
+		var(--claude-composer-line) calc(100% - var(--claude-project-row)),
+		var(--panel) calc(100% - var(--claude-project-row)));
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.composer.bar'] {
+	position: static;
+}
+
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.composer.bar'] > .sf-place {
+	position: absolute;
+	bottom: 8px;
+	left: 15px;
+	max-width: calc(100% - 30px);
+	color: var(--t1);
+}
