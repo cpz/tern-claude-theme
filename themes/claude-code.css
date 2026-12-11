@@ -182,6 +182,44 @@
 	animation: claude-sheet-in var(--claude-motion-sheet) var(--claude-motion-out) backwards;
 }
 
+/* Inline suggestions stay at the real editor caret, not in the window palette. */
+.sf-layer.sf-chat-reader[data-surface='omp.session'] .sf-overlay.at-caret:has(.sf-list) > .sf-ov-card {
+	max-width: min(416px, calc(100% - 24px));
+	border: 1px solid var(--claude-divider);
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+	transform-origin: left center;
+	animation: claude-menu-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
+
+	& .sf-item {
+		border-radius: var(--r-ctl);
+		transition: background-color var(--claude-motion-fast) ease-out;
+	}
+
+	& .sf-item.sel {
+		background: light-dark(#f0f0f0, #3f3f3f);
+	}
+
+	& .sf-item-label {
+		color: var(--t1);
+		font-weight: 500;
+	}
+
+	& .sf-item-value {
+		max-width: 35%;
+	}
+
+	& :is(.sf-item-detail, .sf-item-value) {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	& :is(.sf-item-detail, .sf-item-detail .sf-t-muted, .sf-item-value) {
+		color: var(--t3);
+	}
+}
+
 .tn-bn .tn-bn-card {
 	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
 }
