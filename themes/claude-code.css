@@ -183,6 +183,18 @@
 	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
 }
 
+.tooltip[role='tooltip'] {
+	animation: claude-fade-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
+}
+
+.tn-drop.on {
+	animation: claude-drop-in var(--claude-motion-base) var(--claude-motion-out) backwards;
+}
+
+.tn-drop.on .tn-drop-l {
+	animation: claude-drop-label-in var(--claude-motion-base) var(--claude-motion-out) backwards;
+}
+
 :is(.tn-session-tab, .tn-vtab, .tn-ib-row, .tn-ib-x, .tn-ib-clear, .tn-bn-card, .tn-bn-x,
 	#widgetbar .wg[data-widget='claude-projects/new'], [data-role='claude.effort.trigger'],
 	[data-role='omp.composer.bar'] > [data-role='omp.composer.model']) {
@@ -212,6 +224,32 @@
 
 @keyframes claude-arrive {
 	from { opacity: .25; }
+}
+
+@keyframes claude-fade-in {
+	from { opacity: 0; }
+}
+
+@keyframes claude-drop-in {
+	from { opacity: 0; scale: 1.005; }
+}
+
+@keyframes claude-drop-label-in {
+	from { opacity: 0; translate: 0 12px; }
+}
+
+@keyframes claude-attachment-in {
+	from { opacity: 0; filter: blur(2px); scale: .8; }
+}
+
+@keyframes claude-disclose {
+	from { opacity: .25; clip-path: inset(0 0 100%); }
+	to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes claude-working-halo {
+	0%, 100% { opacity: 0; scale: 1; }
+	50% { opacity: .3; scale: 1.5; }
 }
 
 /* The rail contains Tern sessions; their existing tab rows are the chats. */
@@ -446,8 +484,50 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	animation: claude-arrive var(--claude-motion-snap) var(--claude-motion-out) backwards;
 }
 
-.sf-main.sf-chat-reader[data-surface='omp.session'] .sf-work-open {
-	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
+/* Reveal the body without animating its layout or restarting on output. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] :is(
+	.sf-work-open,
+	.sf-tool.collapsible:not(.collapsed, .sf-work-open) > .sf-tool-body,
+	.sf-section.collapsible:not(.collapsed, .sf-work-open) > .sf-section-body,
+	.sf-card[data-role^='omp.tool.'].collapsible:not(.collapsed, .sf-work-open) > .sf-card-body
+) {
+	animation: claude-disclose var(--claude-motion-sheet) cubic-bezier(.25, .1, .35, 1) backwards;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] [aria-expanded] > .sf-chev {
+	transition: rotate var(--claude-motion-base) var(--claude-motion-out),
+		transform var(--claude-motion-base) var(--claude-motion-out);
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.editor'] > .sf-row.wrap > :is(
+	.sf-attachment, .sf-card:has(.sf-image)
+) {
+	animation: claude-attachment-in var(--claude-motion-base) var(--claude-motion-out) 50ms backwards;
+}
+
+/* Keep the native activity glyph; give it the same breathing halo as Claude. */
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-chat-part='working'] .sf-spindle {
+	position: relative;
+	isolation: isolate;
+	color: var(--accent);
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-chat-part='working'] .sf-spindle::before {
+	content: "";
+	position: absolute;
+	top: calc(50% - 5px);
+	left: calc(50% - 5px);
+	width: 10px;
+	height: 10px;
+	z-index: -1;
+	border-radius: 50%;
+	background: currentColor;
+	pointer-events: none;
+	animation: claude-working-halo 2.5s ease-in-out infinite;
+}
+
+:is(.sf-paused, .sf-covered) .sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-spindle::before {
+	animation-play-state: paused;
 }
 
 /* The welcome card also holds the live dock slot. Remove the ornaments,
