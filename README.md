@@ -42,6 +42,10 @@ Your prompt springs into place, replies fade in, and project groups unfold in th
 
 ![The Effort slider previews levels while dragging and applies Extra high on release](assets/effort-slider.gif)
 
+**Reveal tool output**
+
+![An inline tool row expands to show its command, output, and completion status](assets/tool-details.gif)
+
 <details>
 <summary>Install details</summary>
 

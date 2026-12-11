@@ -246,8 +246,8 @@
 }
 
 @keyframes claude-disclose {
-	from { opacity: .25; clip-path: inset(0 0 100%); }
-	to { opacity: 1; clip-path: inset(0); }
+	from { clip-path: inset(0 0 100%); }
+	to { clip-path: inset(0); }
 }
 
 @keyframes claude-working-halo {
@@ -632,7 +632,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	.sf-section.collapsible:not(.collapsed, .sf-work-open) > .sf-section-body,
 	.sf-card[data-role^='omp.tool.'].collapsible:not(.collapsed, .sf-work-open) > .sf-card-body
 ) {
-	animation: claude-disclose var(--claude-motion-sheet) cubic-bezier(.25, .1, .35, 1) backwards;
+	animation: claude-disclose var(--claude-motion-base) var(--claude-motion-out) backwards;
 }
 
 .sf-main.sf-chat-reader[data-surface='omp.session'] [aria-expanded] > .sf-chev {
@@ -710,9 +710,47 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	max-width: min(100%, var(--rd-measure), 1120px);
 }
 
-.sf-main.sf-chat-reader[data-surface='omp.session'] :is(.sf-work-head, .sf-work-line) {
-	color: var(--t3);
-	font-family: var(--sans);
+.sf-main.sf-chat-reader[data-surface='omp.session'] {
+	& :is(.sf-work-head, .sf-work-line) {
+		color: var(--t3);
+		font-family: var(--sans);
+	}
+
+	/* Match the reply inset without narrowing the native row hit target. */
+	& :is(.sf-work-head, .sf-work-line .sf-work-row, .sf-work-open > .sf-tool-body) {
+		padding-inline: var(--claude-gutter);
+	}
+
+	& .sf-work-line .sf-work-cmd {
+		flex: 0 1 auto;
+		min-width: 0;
+		color: var(--t1);
+		font-family: var(--sans);
+	}
+
+	/* Keep the existing timing and status slots at the far end of the row. */
+	& .sf-work-row > :is(.sf-work-time, .sf-work-spot) {
+		order: 1;
+	}
+
+	& .sf-work-line[aria-expanded] .sf-work-row > .sf-chev {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	/* Keep the caret next to the file or command, and fully visible on focus. */
+	& :is(.sf-work-head, .sf-work-row) > .sf-chev {
+		flex-shrink: 0;
+		opacity: .45;
+		transition: opacity var(--claude-motion-base) ease-out,
+			transform var(--claude-motion-base) var(--claude-motion-out),
+			rotate var(--claude-motion-base) var(--claude-motion-out);
+	}
+
+	& .sf-work-head:is(:hover, :focus-visible, .open) > .sf-chev,
+	& .sf-work-line:is(:hover, :focus-visible, .open) .sf-work-row > .sf-chev {
+		opacity: 1;
+	}
 }
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md .md,
