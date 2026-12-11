@@ -2,7 +2,6 @@ local form_pane
 local scheme = "claude-project-form:"
 
 local project_id
-local project_motion
 local alternate_motion = false
 
 -- window_start does not run again on Reload settings.
@@ -18,20 +17,22 @@ tern.on("focus", function(_, cx)
 	project_id = project.id
 	if not previous then return end
 
-	local direction = "next"
+	local offset = 12
 	for _, entry in cx.sessions:list() do
 		if entry.id == previous then break end
 		if entry.id == project.id then
-			direction = "prev"
+			offset = -12
 			break
 		end
 	end
 
-	-- Custom tones are CSS attributes. Reuse this per-window widget rather
-	-- than attaching a sheet to other windows or replaying motion on tab focus.
+	-- Window CSS survives hiding the widget bar. Only the theme consumes
+	-- these properties; the native project switch has already happened.
 	alternate_motion = not alternate_motion
-	project_motion = "claude-" .. direction .. (if alternate_motion then "-a" else "-b")
-	tern.chrome.refresh()
+	tern.css("project-motion", string.format(
+		"#panel > .tn-stage { --claude-project-frame: claude-project-in-%s; --claude-project-slide: %dpx; }",
+		if alternate_motion then "a" else "b", offset
+	))
 end)
 
 -- Only the currently open form can submit. Other links using this private
@@ -88,8 +89,16 @@ tern.chrome.widget("new", {
 		return {
 			text = "New project",
 			title = "New project (Tern session)",
-			tone = project_motion,
 			command = "plugin.claude-projects.new",
 		}
+	end,
+})
+
+tern.files.button({
+	id = "widget-bar",
+	title = "Show/hide widget bar",
+	icon = "dock-down",
+	run = function(_, cx)
+		cx:command("toggle_widget_bar")
 	end,
 })
