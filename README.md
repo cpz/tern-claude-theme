@@ -25,6 +25,10 @@ If the widget bar is hidden, use **New project…** from the command palette
 (`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
 with plugins disabled, use Tern's built-in **New session** instead.
 Stencil account, Files, Inbox, and Settings sit at the bottom.
+The rail and chat move together when you show or hide the sidebar. Project
+groups unfold in place. Switching projects slides the workspace in from the
+direction of the selected project; if the widget bar is hidden, only the
+sidebar selection animates.
 
 Code uses a compact editor above the model and effort row. Chat uses a
 single prompt card and a smaller welcome layout for a new session. Both use a

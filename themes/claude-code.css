@@ -252,6 +252,19 @@
 	50% { opacity: .3; scale: 1.5; }
 }
 
+@keyframes claude-rail-controls-in {
+	from { opacity: .25; translate: calc(8px - var(--vt-w)) 0; }
+}
+
+/* Alternating names restart the same transition on consecutive switches. */
+@keyframes claude-project-in-a {
+	from { opacity: .35; translate: var(--claude-project-slide, 12px) 0; }
+}
+
+@keyframes claude-project-in-b {
+	from { opacity: .35; translate: var(--claude-project-slide, 12px) 0; }
+}
+
 /* The rail contains Tern sessions; their existing tab rows are the chats. */
 html.tabs-v #sidebar {
 	background: var(--page);
@@ -265,6 +278,8 @@ html.tabs-v #sidebar .nav-group.g-sp-cur > .nav-head {
 
 html.tabs-v #sidebar .nav-row {
 	border-radius: var(--r-ctl);
+	transition: background-color var(--claude-motion-snap) var(--claude-motion-out),
+		color var(--claude-motion-snap) var(--claude-motion-out);
 }
 
 html.tabs-v #sidebar .nav-row.on {
@@ -272,15 +287,55 @@ html.tabs-v #sidebar .nav-row.on {
 }
 
 /* Use Tern's actual tab, filter, account and settings controls in the rail. */
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+html.lay-rail.tabs-v:not(.tn-phone) {
 	--vt-w: 284px;
 	--claude-projects-top: 117px;
 	--claude-project-add-size: 28px;
 	--claude-project-add-x: calc(var(--vt-w) - var(--claude-project-add-size) - 8px);
+	--claude-rail-duration: 180ms;
+	--claude-rail-ease: cubic-bezier(.32, .72, 0, 1);
+
+	/* Follow the native rail and its peek state without imposing new insets. */
+	& #sidebar {
+		transition: transform var(--claude-rail-duration) var(--claude-rail-ease);
+	}
+
+	& :is(#panel, #widgetbar) {
+		transition: left var(--claude-rail-duration) var(--claude-rail-ease),
+			top var(--claude-rail-duration) var(--claude-rail-ease);
+	}
+
+	& #sidebar .nav-items {
+		transition-duration: var(--claude-motion-sheet);
+		transition-timing-function: var(--claude-rail-ease);
+	}
+
+	& #sidebar .nav-head :is(.chev, .act) {
+		transition: transform var(--claude-motion-base) var(--claude-rail-ease),
+			opacity var(--claude-motion-snap) var(--claude-motion-out),
+			background-color var(--claude-motion-snap) var(--claude-motion-out);
+	}
+
+	/* Tern retains hidden panes, so animate their shared stage, not the panes. */
+	& #panel > .tn-stage {
+		animation: var(--claude-project-frame, none) var(--claude-motion-base) ease-out backwards;
+	}
+
+	&:has(.wg[data-widget='claude-projects/new']:is([data-tone='claude-next-a'], [data-tone='claude-prev-a'])) {
+		--claude-project-frame: claude-project-in-a;
+	}
+
+	&:has(.wg[data-widget='claude-projects/new']:is([data-tone='claude-next-b'], [data-tone='claude-prev-b'])) {
+		--claude-project-frame: claude-project-in-b;
+	}
+
+	&:has(.wg[data-widget='claude-projects/new'][data-tone^='claude-prev-']) {
+		--claude-project-slide: -12px;
+	}
 }
 
 @media (max-width: 900px) {
-	html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	html.lay-rail.tabs-v:not(.tn-phone) {
 		--vt-w: 236px;
 	}
 }
@@ -448,6 +503,11 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar
+	:is(.tb-add, .tn-session-tab, .tb-files, .tn-ib-badge, .tb-set, .tn-peers) {
+	animation: claude-rail-controls-in var(--claude-rail-duration) var(--claude-rail-ease) backwards;
 }
 
 /* A lone chat uses the window chrome; keep pane controls in actual splits. */
