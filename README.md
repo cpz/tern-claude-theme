@@ -24,10 +24,10 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 
 **Chat** has a roomy prompt card and a welcome screen with the original omp logo. **Code** keeps the input compact and puts Model and Effort underneath.
 
-![Light Code preset with the compact composer and the Faster to Smarter Effort slider open](assets/code-light.png)
+![Light Code preset with the searchable Model menu open and a separate Effort button](assets/code-light.png)
 
 - **Projects** are Tern sessions. Click **+** beside the heading to choose a folder and name. **New** opens another tab in the current project.
-- **Model** opens omp’s model picker. **Effort** previews the supported levels as you drag and applies the selection on release. **Esc** cancels.
+- **Model** opens a compact, searchable menu with omp’s models, providers, and roles. **Effort** previews the supported levels as you drag and applies the selection on release. **Esc** cancels.
 - **Widgets** is the bottom-panel icon beside Settings. It can restore the widget bar even after you hide it.
 
 ## In motion

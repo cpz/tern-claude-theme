@@ -802,8 +802,53 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	box-shadow: none;
 }
 
-[data-role='omp.composer.bar'] > [data-role='omp.composer.model']:hover {
+[data-role='omp.composer.bar'] > [data-role='omp.composer.model']:is(:hover, :focus-visible),
+.tn-pane:has(.sf-picker.at-composer:not([data-role='claude.effort.popover']) .pk-scopes) [data-role='omp.composer.bar'] > [data-role='omp.composer.model'] {
 	background: var(--raise);
+	color: var(--t1);
+}
+
+/* Claude Desktop caps the model menu at 26rem. Keep Tern's vertical
+   placement, search, provider rail, and native selection inside that shell. */
+.sf-layer.sf-chat-reader[data-surface='omp.session'] .sf-picker.at-composer:not([data-role='claude.effort.popover']):has(.pk-scopes) {
+	--claude-model-span: min(calc(100% - 2 * var(--claude-gutter)), var(--rd-composer));
+	--claude-model-width: min(416px, var(--claude-model-span));
+
+	& .pk-sheet {
+		/* The native sheet's containing origin already includes the composer inset. */
+		left: max(0px, calc((100% + var(--claude-model-span)) / 2 - var(--claude-model-width) - 36px)) !important;
+		width: var(--claude-model-width) !important;
+		border: 1px solid var(--claude-divider);
+		border-radius: 12px;
+		box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+		transform-origin: bottom right;
+		animation: claude-model-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
+	}
+
+	&.drop .pk-sheet {
+		transform-origin: top right;
+		--claude-model-rise: -4px;
+	}
+
+	& .pk-colhead {
+		border-bottom-color: var(--claude-divider);
+	}
+
+	& .pk-selbar {
+		border-radius: var(--r-ctl);
+	}
+
+	& .pk-label {
+		color: var(--t1);
+	}
+
+	& .pk-row.cur .pk-cur {
+		color: var(--t2);
+	}
+}
+
+@keyframes claude-model-in {
+	from { opacity: 0; scale: .98; translate: 0 var(--claude-model-rise, 4px); }
 }
 
 [data-role='claude.effort'] {
