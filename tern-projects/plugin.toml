@@ -1,6 +1,13 @@
 schema = 1
 id = "claude-projects"
 name = "Claude Projects"
-version = "1.1.0"
+version = "1.2.0"
 description = "Create named Tern sessions in a chosen folder."
 window = "window.luau"
+host = "host.luau"
+
+[[blocks]]
+id = "form"
+title = "New project"
+icon = "folder-plus"
+palette = false

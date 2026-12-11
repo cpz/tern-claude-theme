@@ -55,7 +55,7 @@ foreach ($file in 'claude-code.css', 'claude-code-dark.css', 'claude-chat.css', 
 }
 $projectsDir = Join-Path $ConfigDir 'plugins/claude-projects'
 [IO.Directory]::CreateDirectory($projectsDir) | Out-Null
-foreach ($file in 'plugin.toml', 'window.luau') {
+foreach ($file in 'host.luau', 'window.luau', 'plugin.toml') {
     [IO.File]::Copy((Join-Path $PSScriptRoot "tern-projects/$file"), (Join-Path $projectsDir $file), $true)
 }
 if (-not $OmpAgentDir) {

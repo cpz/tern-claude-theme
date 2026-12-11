@@ -109,6 +109,16 @@
 	backdrop-filter: none;
 }
 
+/* Native glass rims can wash out text and icons near the edges. */
+:is(.tn-cmdk, .pk-sheet, .pf.sheet, .sf-ov-card, .pop, .tn-ib, .tn-bn-card) {
+	-stencil-rim: none;
+}
+
+/* Surface overlays also draw a separate decorative rim. */
+.sf-ov-card::after {
+	display: none;
+}
+
 .pk-sheet .pk-selbar {
 	background: light-dark(#f0f0f0, #3f3f3f);
 }
@@ -228,6 +238,8 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab {
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab .nm {
+	display: flex;
+	align-items: center;
 	font-size: 0;
 	overflow: visible;
 }
