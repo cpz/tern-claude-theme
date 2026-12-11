@@ -94,11 +94,11 @@ tern.chrome.widget("new", {
 	end,
 })
 
-tern.files.button({
-	id = "widget-bar",
-	title = "Show/hide widget bar",
+tern.chrome.widget("widget-bar", {
+	name = "Widget bar",
+	description = "Show or hide the widget bar.",
 	icon = "dock-down",
-	run = function(_, cx)
-		cx:command("toggle_widget_bar")
+	render = function()
+		return { text = "Widgets", title = "Show/hide widget bar", command = "toggle_widget_bar" }
 	end,
 })

@@ -41,10 +41,12 @@ foreach ($key in $preset.Keys) {
     }
 }
 
-$projectWidget = 'claude-projects/new'
-if (-not ($settings['widgets'] | Where-Object { $_.id -ceq $projectWidget })) {
-    $widgets = @($settings['widgets'] | Where-Object { $null -ne $_ })
-    $settings['widgets'] = @([ordered]@{ id = $projectWidget }) + $widgets
+$widgets = @($settings['widgets'] | Where-Object { $null -ne $_ })
+$missingWidgets = foreach ($id in 'claude-projects/new', 'claude-projects/widget-bar') {
+    if (-not ($widgets | Where-Object { $_.id -ceq $id })) { [ordered]@{ id = $id } }
+}
+if ($missingWidgets) {
+    $settings['widgets'] = @($missingWidgets) + $widgets
     $changed = $true
 }
 

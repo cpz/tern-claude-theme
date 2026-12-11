@@ -437,6 +437,13 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.e
 	background: var(--raise);
 }
 
+/* Extend the toolbar's paint bounds upward around the relocated New button
+   without moving the native quick-action row. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-in {
+	margin-block-start: -12px;
+	padding-block-start: 12px;
+}
+
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-add {
 	position: fixed;
 	top: 42px;
@@ -467,18 +474,18 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar :is(.tb-files, .tn-ib-ba
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-files {
-	--claude-footer-offset: 108px;
+	--claude-footer-offset: calc(108px + var(--claude-footer-extra, 0px));
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-ib-badge {
-	--claude-footer-offset: 74px;
+	--claude-footer-offset: calc(74px + var(--claude-footer-extra, 0px));
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar button.tn-peers {
 	position: fixed;
 	bottom: 7px;
 	left: 12px;
-	width: calc(var(--vt-w) - 130px);
+	width: calc(var(--vt-w) - 130px - var(--claude-footer-extra, 0px));
 	height: 30px;
 	margin: 0;
 	justify-content: flex-start;
@@ -498,10 +505,79 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar
 	animation: claude-rail-controls-in var(--claude-rail-duration) var(--claude-rail-ease) backwards;
 }
 
-.ft-head .ft-plugin[data-plugin='claude-projects'][data-id='widget-bar'] {
-	opacity: 1;
-	scale: 1;
-	pointer-events: auto;
+/* The native bar keeps its widget nodes when hidden. Give only the toggle
+   its own paint and hit bounds so it can also restore the bar. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/widget-bar']) {
+	--claude-footer-extra: 34px;
+	--claude-widget-x: calc(var(--vt-w) - 74px);
+
+	& #sidebar { z-index: 10; }
+	& #widgetbar:not(.editing) { z-index: 20; }
+	& #widgetbar:not(.editing) :is(.wg-row, .wg[data-widget='claude-projects/widget-bar']) { overflow: visible; }
+
+	&.tn-widgets #widgetbar:not(.editing) {
+		margin-inline-start: calc(0px - var(--vt-w));
+		height: 44px;
+		background: transparent;
+		box-shadow: none;
+		pointer-events: none;
+
+		& > .wg-row {
+			height: 44px;
+			padding-inline-start: var(--vt-w);
+			padding-block-start: 18px;
+			pointer-events: none;
+		}
+
+		& > .wg-row > .wg { pointer-events: auto; }
+	}
+
+	&:not(.tn-widgets) #widgetbar:not(.editing) {
+		display: block;
+		position: fixed;
+		inset: auto auto 7px var(--claude-widget-x);
+		width: 32px;
+		height: 30px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+		transition: none;
+		pointer-events: auto;
+
+		& > .wg-row {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			padding: 0;
+			pointer-events: auto;
+		}
+
+		& > .wg-row > :not(.wg[data-widget='claude-projects/widget-bar']) { display: none; }
+	}
+
+	& #widgetbar:not(.editing) .wg[data-widget='claude-projects/widget-bar'] {
+		position: fixed;
+		inset: auto auto 7px var(--claude-widget-x);
+		width: 32px;
+		height: 30px;
+		padding: 0;
+		justify-content: center;
+		border: 0;
+		border-radius: var(--r-ctl);
+		background: transparent;
+		box-shadow: none;
+		color: var(--t3);
+		pointer-events: auto;
+
+		&:is(:hover, :focus-visible) {
+			background: var(--raise);
+			color: var(--t1);
+		}
+
+		& .wg-v { display: none; }
+		& :is(.wg-ico, .wg-ico > .ico) { width: 16px; height: 16px; }
+	}
 }
 
 /* A lone chat uses the window chrome; keep pane controls in actual splits. */
