@@ -632,6 +632,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track {
+	--claude-effort-charge: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
 	height: 12px;
 	border-radius: 999px;
 	box-shadow: none;
@@ -640,14 +641,31 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill {
-	background: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
+	background: linear-gradient(90deg,
+		color-mix(in srgb, var(--claude-effort-charge) 58%, var(--pop-bg)),
+		var(--claude-effort-charge));
 	border-radius: inherit;
 	box-shadow: none;
 	animation: none;
 }
 
-/* Use the slider's named value rather than normalized heat, so a model
-   whose ladder stops at High never shows the top-effort effect. */
+/* Use the named level, not its position on a model's supported ladder. */
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Auto'] {
+	--claude-effort-charge: light-dark(#8999bf, #68759c);
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Minimal'], [aria-valuetext='Low']) {
+	--claude-effort-charge: light-dark(#78a7d2, #5d8bb7);
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Medium'] {
+	--claude-effort-charge: light-dark(#7d8fdb, #7085cf);
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='High'] {
+	--claude-effort-charge: light-dark(#8975ce, #8871ce);
+}
+
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Extra high'] {
 	--claude-effort-charge: light-dark(#888edd, #594099);
 	--claude-effort-hot: light-dark(#c6c0f3, #bdacf5);
@@ -658,11 +676,6 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	--claude-effort-charge: light-dark(#8964c4, #9e80eb);
 	--claude-effort-hot: light-dark(#fbedf1, #ece4ff);
 	--claude-effort-heat: 0.9;
-}
-
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) .pk-lv-fill {
-	background: linear-gradient(90deg, transparent, var(--claude-effort-charge)),
-		color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) .pk-lv-fill::before {
