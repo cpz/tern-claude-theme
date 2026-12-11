@@ -22,7 +22,7 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 
 ## Chat or Code
 
-**Chat** has a roomy prompt card and a welcome screen. **Code** keeps the input compact and puts Model and Effort underneath.
+**Chat** has a roomy prompt card and a welcome screen with the original omp logo. **Code** keeps the input compact and puts Model and Effort underneath.
 
 ![Light Code preset with the compact composer and the Faster to Smarter Effort slider open](assets/code-light.png)
 
@@ -31,6 +31,8 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 - **Widgets** is the bottom-panel icon beside Settings. It can restore the widget bar even after you hide it.
 
 ## In motion
+
+Your prompt springs into place, replies fade in, and project groups unfold in the sidebar.
 
 **Switch projects**
 
