@@ -1,55 +1,40 @@
-# Claude Desktop-inspired theme for Tern
+# Claude-style Tern
 
-Claude Code and Chat presets for Tern, each in light and dark. They use Tern's native controls and do not require Claude Desktop.
+Claude Desktop-inspired workspaces for **Tern + omp**. A projects sidebar, separate Model and Effort controls, and two layouts: spacious **Chat** or compact **Code**. Both come in light and dark. No Claude Desktop install needed.
 
-Run from this checkout with PowerShell 7 or later:
+![Dark Chat preset in Tern: projects on the left, a conversation and roomy composer on the right](assets/chat-dark.png)
+
+## Install
+
+You need [Tern](https://docs.stencil.so/tern/guide/getting-started.md), [omp](https://github.com/can1357/oh-my-pi), Git, and [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell). This is a private repo, so authenticate with GitHub before cloning.
 
 ```powershell
-pwsh -NoProfile -File ./Install.ps1                    # Code
-pwsh -NoProfile -File ./Install.ps1 -Workspace Chat    # Chat and Home
+git clone https://github.com/cpz/tern-claude-theme.git
+cd tern-claude-theme
+pwsh -NoProfile -File ./Install.ps1 -Workspace Chat
 ```
 
-Restart Tern or run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux).
-The installer selects both palettes for the chosen workspace, Rail, side tabs and Reader, and
-folds work and reasoning. It preserves unrelated settings and the choice of
-system, light or dark appearance. It also installs the Effort UI extension in
-the default omp profile. For a different profile, pass `-OmpAgentDir`; `-ConfigDir`
-overrides `TERN_CONFIG_DIR`. Restart existing omp sessions to load the extension.
+In Tern, run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux), or restart Tern. On first install, start a new omp session to load the Effort extension.
 
-Click **+** beside **Projects** to open the **New project** dialog.
-Paste a local folder path or use **Browse** to navigate inside the dialog.
-The project takes the folder's name unless you enter your own.
-**Create project** opens the first tab in that folder. **Projects** switches
-sessions; **New** opens a tab in the current project.
-If the widget bar is hidden, use **New project…** from the command palette
-(`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
-with plugins disabled, use Tern's built-in **New session** instead.
-Stencil account, Files, Inbox, and Settings sit at the bottom. Click the
-bottom-panel icon next to **Settings** to show or hide the widget bar.
+**Prefer Code?** Use `-Workspace Code` on the last line. **Already installed?** Run `git pull --ff-only` in the same folder and rerun that line with your preferred preset.
 
-The rail and chat move together when you show or hide the sidebar. Project
-groups unfold in place. Switching projects slides the workspace in from the
-direction of the selected project, even with the widget bar hidden.
+## Chat or Code
 
-Code uses a compact editor above the model and effort row. Chat uses a
-single prompt card and a smaller welcome layout for a new session. Both use a
-centered 768px reading column by default; Tern's **Chat width → Full width**
-still expands them to fit the pane. **Model** opens omp's model picker (`Alt+P`).
-The effort button shows the active level. Its popover is a single **Faster ↔
-Smarter** slider that snaps to levels supported by the active model. The title
-rolls in the direction you drag, and the fill changes color with it. Releasing
-applies the level. Extra high and Max add a moving ripple. Use arrow keys to
-move the slider. `/effort` opens omp’s built-in list, and `Shift+Tab` cycles effort.
-When viewing a subagent, omp's existing model/effort controls remain in use.
-An unsplit chat uses the window controls without a separate draggable pane
-header. Split panes keep Tern's own controls.
+**Chat** has a roomy prompt card and a welcome screen. **Code** keeps the input compact and puts Model and Effort underneath.
 
-The theme also gives model selection (including first-run setup), Settings and
-context menus an opaque surface that matches the selected appearance.
-Menus, dialogs, tool details, drag targets, image attachments and the Chat
-welcome use Claude-style motion. The working indicator uses a breathing halo;
-Tern still owns its state and renders streamed text.
+![Light Code preset with the compact composer and the Faster to Smarter Effort slider open](assets/code-light.png)
 
-The visual references are Claude Desktop's Code, Chat, and Home screens and the installed Windows renderer. Code blocks and omp tool previews share the built-in **Claude Light / Claude Dark** syntax colors instead of inheriting omp's base theme. The theme uses Anthropic fonts if present locally and system fallbacks otherwise. Tern's controls use different markup, so this is a port, not a direct import of the app bundle. No original app assets are included in this repository.
+- **Projects** are Tern sessions. Click **+** beside the heading to choose a folder and name. **New** opens another tab in the current project.
+- **Model** opens omp’s model picker. **Effort** previews the supported levels as you drag and applies the selection on release. **Esc** cancels.
+- **Widgets** is the bottom-panel icon beside Settings. It can restore the widget bar even after you hide it.
 
-Not affiliated with Anthropic or Stencil. See [Tern custom themes](https://docs.stencil.so/tern/guides/themes.md).
+<details>
+<summary>Install details</summary>
+
+The installer selects both palettes, Rail, side tabs and Reader, and enables work and reasoning folds. It preserves unrelated settings and your system/light/dark appearance preference. Use `-ConfigDir` for a different Tern profile or `-OmpAgentDir` for a different omp profile.
+
+If the widget bar is hidden, use **New project…** from the command palette. On a remote host or with plugins disabled, use Tern’s native **New session** instead.
+
+</details>
+
+Screenshots show demo sessions in Tern. Independent theme, not affiliated with Anthropic or Stencil. [Tern custom theme guide](https://docs.stencil.so/tern/guides/themes.md).
