@@ -555,6 +555,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	--claude-effort-anchor: calc(var(--claude-effort-menu) + 48px);
 	--claude-effort-measure: var(--claude-chat-measure);
 	--claude-effort-drop-y: 64px;
+	--claude-effort-head: 29px;
 }
 
 .sf-chat-reader.sf-fresh .sf-picker[data-role='claude.effort.popover'] {
@@ -588,8 +589,8 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 
 .sf-picker[data-role='claude.effort.popover'] .pk-head {
 	padding: 0 14px;
-	height: 29px;
-	min-height: 29px;
+	height: var(--claude-effort-head);
+	min-height: var(--claude-effort-head);
 	align-items: center;
 	border-bottom: 0;
 }
@@ -631,16 +632,47 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	font-weight: 500;
 }
 
+/* The track previews its value during a drag; the picker title commits on release. */
+.sf-picker[data-role='claude.effort.popover'] .pk-sheet:has(.pk-lv-track[aria-valuetext]) .pk-title .t {
+	visibility: hidden;
+}
+
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track {
 	--claude-effort-charge: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
+	position: relative;
+	isolation: isolate;
+	overflow: visible;
 	height: 12px;
 	border-radius: 999px;
 	box-shadow: none;
+	background: transparent;
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 	clip-path: inset(0 round 999px);
 	background: color-mix(in srgb, var(--t1) 10%, var(--pop-bg));
 }
 
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext]::before {
+	content: "Effort · " attr(aria-valuetext);
+	position: absolute;
+	top: calc(0px - var(--claude-effort-head));
+	inset-inline: 0;
+	color: var(--t2);
+	font: 500 13px/21px var(--sans);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill {
+	clip-path: inset(0 round 999px);
 	/* Tween the pigment under a fixed highlight, not custom properties. */
 	background-color: var(--claude-effort-charge);
 	background-image: linear-gradient(90deg, color-mix(in srgb, var(--pop-bg) 42%, transparent), transparent);
