@@ -16,10 +16,10 @@ system, light or dark appearance. It also installs the Effort UI extension in
 the default omp profile. For a different profile, pass `-OmpAgentDir`; `-ConfigDir`
 overrides `TERN_CONFIG_DIR`. Restart existing omp sessions to load the extension.
 
-Click **+** beside **Projects**, enter a name, then browse to a local folder
-and select **Create project here**. The first tab starts in that folder.
-Use **Enter folder path…** to jump directly to a directory. **Projects**
-switches sessions; **New** opens a tab in the current project.
+Click **+** beside **Projects** to open the **New project** dialog.
+Set the name and local folder in either order. Paste a path or use **Browse**
+to navigate folders inside the dialog. **Create project** opens the first tab
+in that folder. **Projects** switches sessions; **New** opens a tab in the current project.
 If the widget bar is hidden, use **New project…** from the command palette
 (`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
 with plugins disabled, use Tern's built-in **New session** instead.
