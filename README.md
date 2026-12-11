@@ -32,8 +32,8 @@ centered 768px reading column by default; Tern's **Chat width → Full width**
 still expands them to fit the pane. **Model** opens omp's model picker (`Alt+P`).
 The effort button shows the active level. Its popover is a single **Faster ↔
 Smarter** slider that snaps to levels supported by the active model. The fill
-shifts from blue at Low to violet at High. Extra high and Max add a moving
-ripple. Use arrow keys to move the slider. `/effort` opens omp's built-in list,
+smoothly shifts from blue at Low to violet at High. Extra high and Max add a
+moving ripple. Use arrow keys to move the slider. `/effort` opens omp's built-in list,
 and `Shift+Tab` cycles effort.
 When viewing a subagent, omp's existing model/effort controls remain in use.
 An unsplit chat uses the window controls without a separate draggable pane
