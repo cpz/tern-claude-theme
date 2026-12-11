@@ -646,6 +646,31 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	animation: claude-attachment-in var(--claude-motion-base) var(--claude-motion-out) 50ms backwards;
 }
 
+/* Move only the Reader control; Tern still owns its dock offset, scroll
+   target, and count of lines below the viewport. */
+.tv:has(> .tv-dock > .sf-dock.sf-chat-reader[data-surface='omp.session']) > .tv-back {
+	left: 50%;
+	right: auto;
+	translate: -50% 0;
+	min-width: 36px;
+	height: 36px;
+	margin-bottom: 8px;
+	padding-inline: 8px;
+	border: 1px solid var(--claude-divider);
+	border-radius: 999px;
+	background: var(--pop-bg);
+	box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
+	color: var(--t1);
+	animation: claude-fade-in var(--claude-motion-base) var(--claude-motion-out) backwards;
+	transition: background-color var(--claude-motion-base) var(--claude-motion-out),
+		box-shadow var(--claude-motion-base) var(--claude-motion-out);
+
+	&:is(:hover, :focus-visible) {
+		background: var(--raise);
+		box-shadow: 0 4px 12px rgb(0 0 0 / 22%);
+	}
+}
+
 /* Keep the native activity glyph; give it the same breathing halo as Claude. */
 .sf-dock.sf-chat-reader[data-surface='omp.session'] [data-chat-part='working'] .sf-spindle {
 	position: relative;
