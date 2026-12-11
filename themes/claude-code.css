@@ -636,25 +636,61 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	border-radius: 999px;
 	box-shadow: none;
 	clip-path: inset(0 round 999px);
-	background: color-mix(in srgb, var(--t3) 18%, var(--pop-bg));
+	background: color-mix(in srgb, var(--t1) 10%, var(--pop-bg));
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill {
-	background: flux(0.16, #925441, var(--accent));
+	background: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
 	border-radius: inherit;
 	box-shadow: none;
+	animation: none;
 }
 
-.sf-picker[data-role='claude.effort.popover'] .pk-level:is([data-heat='0'], [data-heat='1']) .pk-lv-fill {
-	background: var(--t4);
+/* Use the slider's named value rather than normalized heat, so a model
+   whose ladder stops at High never shows the top-effort effect. */
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Extra high'] {
+	--claude-effort-charge: light-dark(#888edd, #594099);
+	--claude-effort-hot: light-dark(#c6c0f3, #bdacf5);
+	--claude-effort-heat: 0.48;
 }
 
-.sf-picker[data-role='claude.effort.popover'] .pk-level:is([data-heat='4'], [data-heat='5']) .pk-lv-fill {
-	background: flux(0.32, #9d5842, var(--accent));
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Max'] {
+	--claude-effort-charge: light-dark(#8964c4, #9e80eb);
+	--claude-effort-hot: light-dark(#fbedf1, #ece4ff);
+	--claude-effort-heat: 0.9;
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) .pk-lv-fill {
+	background: linear-gradient(90deg, transparent, var(--claude-effort-charge)),
+		color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) .pk-lv-fill::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: flux(var(--claude-effort-heat), var(--claude-effort-hot), var(--claude-effort-charge));
+	/* Confine the right-to-left energy to the reference's tiled reveal. */
+	transform: scaleX(-1);
+	mask-image: linear-gradient(90deg, #000 22%, transparent 85%),
+		repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 4px),
+		repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+	mask-composite: intersect;
+	animation: claude-effort-ripple 60s linear infinite;
+}
+
+.sf-paused .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::before {
+	animation-play-state: paused;
+}
+
+@keyframes claude-effort-ripple {
+	from { -stencil-time: 0s; }
+	to { -stencil-time: 60s; }
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-glow {
-	opacity: 0;
+	display: none;
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::after {
@@ -665,8 +701,13 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
-	background: #f9e9df;
+	background: light-dark(#ffffff, #efefef);
 	pointer-events: none;
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Off'] .pk-lv-fill::after {
+	left: 2px;
+	right: auto;
 }
 
 .sf-dock.sf-chat-reader[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
