@@ -112,13 +112,15 @@
 }
 
 /* Use an opaque material for sheets and menus, even in a translucent window. */
-:is(.pk-sheet, .pf.sheet, .sf-ov-card, .pop) {
+:is(.pk-sheet, .pf.sheet, .sf-ov-card, .pop),
+.tn-stage > .tn-find {
 	background: var(--pop-bg);
 	backdrop-filter: none;
 }
 
 /* Native glass rims can wash out text and icons near the edges. */
-:is(.tn-cmdk, .pk-sheet, .pf.sheet, .sf-ov-card, .pop, .tn-ib, .tn-bn-card) {
+:is(.tn-cmdk, .pk-sheet, .pf.sheet, .sf-ov-card, .pop, .tn-ib, .tn-bn-card),
+.tn-stage > .tn-find {
 	-stencil-rim: none;
 }
 
@@ -170,7 +172,8 @@
 }
 
 /* Use independent transforms so Tern still positions its sheets. */
-:is(.pk-sheet, .pop, .tn-ib) {
+:is(.pk-sheet, .pop, .tn-ib),
+.tn-stage > .tn-find.on {
 	animation: claude-menu-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
 }
 
@@ -180,6 +183,75 @@
 
 :is(.tn-cmdk, .pf.sheet, .sf-ov-card) {
 	animation: claude-sheet-in var(--claude-motion-sheet) var(--claude-motion-out) backwards;
+}
+
+/* Files becomes an overlay on narrow windows; keep Find reachable above it. */
+html.ft-over .tn-stage > .tn-find.on {
+	z-index: 100;
+}
+
+.tn-stage > .tn-find {
+	--find-inset: clamp(4px, 50% - 105px, 20px);
+	top: 8px;
+	right: var(--find-inset);
+	width: min(400px, 100% - 2 * var(--find-inset));
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid var(--claude-divider);
+	border-radius: var(--r-card);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+	color: var(--t1);
+	transform-origin: top right;
+
+	& .find-row {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 4px;
+	}
+
+	& .find-search {
+		/* Tern has no container queries. Below 384px take the whole line
+		   so Previous, Next and Close always wrap as a group. */
+		flex: 1 1 clamp(192px, (384px - 100%) * 400, 100%);
+		min-width: 0;
+		height: 32px;
+		background: var(--panel);
+		border-radius: var(--r-ctl);
+		color: var(--t1);
+	}
+
+	/* Leave room for typed text even with all four filters and Clear. */
+	& .find-search > .ico {
+		display: none;
+	}
+
+	& .find-count {
+		/* Give the counter its own line beside a docked Files pane. */
+		min-width: clamp(48px, (190px - 100%) * 200, 100%);
+		color: var(--t2);
+		font-variant-numeric: tabular-nums;
+	}
+
+	& .find-button {
+		width: 32px;
+		height: 32px;
+		border-radius: var(--r-ctl);
+	}
+
+	& :is(.find-button, .find-toggle) {
+		color: var(--t2);
+		transition: background-color var(--claude-motion-fast) ease-out,
+			color var(--claude-motion-fast) ease-out;
+	}
+
+	& .find-toggle:disabled {
+		opacity: .45;
+	}
+
+	& :is(.find-button, .find-toggle):not(:disabled):is(:hover, :focus-visible, [aria-pressed='true']) {
+		color: var(--t1);
+		background: light-dark(#00000012, #ffffff1a);
+	}
 }
 
 /* Inline suggestions stay at the real editor caret, not in the window palette. */

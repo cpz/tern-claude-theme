@@ -33,6 +33,7 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 - [**Image attachments**](assets/attachments.png) appear as thumbnails when dropped onto the composer’s **Attach** target. Click a thumbnail to open Tern’s annotator.
 - [**Inline commands**](assets/inline-commands.png): Type `/` in the composer to search omp’s commands without opening Tern’s command palette.
 - [**Message actions**](assets/message-actions.gif): Copy stays visible on the latest reply. Hover over earlier messages to reveal their actions.
+- [**Find in scrollback**](assets/terminal-find.png): Search terminal output with `Enter` and `Shift+Enter` to step through matches. On narrow windows the controls wrap below the query.
 
 ## In motion
 
