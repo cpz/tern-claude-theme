@@ -113,6 +113,44 @@
 	background: light-dark(#f0f0f0, #3f3f3f);
 }
 
+.tn-ib,
+.tn-bn .tn-bn-card {
+	background: var(--pop-bg);
+	backdrop-filter: none;
+	color: var(--t1);
+}
+
+.tn-ib .tn-ib-row {
+	background: transparent;
+	color: var(--t1);
+	border-radius: var(--r-ctl);
+}
+
+.tn-ib .tn-ib-row:is(:hover, .sel, [aria-selected='true']) {
+	background: var(--raise);
+	color: var(--t1);
+}
+
+.tn-ib :is(.tn-ib-det, .tn-ib-x, .tn-ib-clear) {
+	color: var(--t3);
+}
+
+.tn-ib :is(.tn-ib-x, .tn-ib-clear):is(:hover, :focus-visible) {
+	background: var(--raise);
+	color: var(--t1);
+}
+
+.tn-bn .tn-bn-card:is(:hover, :focus-within),
+.tn-bn .tn-bn-x:is(:hover, :focus-visible) {
+	background: var(--raise);
+	color: var(--t1);
+}
+
+.tn-bn .tn-bn-x {
+	background: var(--pop-bg);
+	color: var(--t2);
+}
+
 /* The rail contains Tern sessions; their existing tab rows are the chats. */
 html.tabs-v #sidebar {
 	background: var(--page);
@@ -135,6 +173,9 @@ html.tabs-v #sidebar .nav-row.on {
 /* Use Tern's actual tab, filter, account and settings controls in the rail. */
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 	--vt-w: 284px;
+	--claude-projects-top: 117px;
+	--claude-project-add-size: 28px;
+	--claude-project-add-x: calc(var(--vt-w) - var(--claude-project-add-size) - 8px);
 }
 
 @media (max-width: 900px) {
@@ -167,17 +208,86 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar .tn-vt-find:focus-withi
 	background: var(--raise);
 }
 
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar nav.tn-vt::before {
-	content: "Projects";
-	display: block;
-	padding: 14px 6px 6px;
-	font: 500 12px/18px var(--sans);
-	color: var(--t3);
-	pointer-events: none;
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar nav.tn-vt {
+	margin-top: 37px;
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab {
-	display: none;
+	position: fixed;
+	top: var(--claude-projects-top);
+	height: 28px;
+	border-radius: var(--r-ctl);
+	background: transparent;
+	color: var(--t3);
+	box-shadow: none;
+	left: 10px;
+	width: 105px;
+	justify-content: flex-start;
+	padding: 0 8px;
+	gap: 6px;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab .nm {
+	font-size: 0;
+	overflow: visible;
+}
+
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab .nm::after {
+	content: "Projects";
+	font: 500 12px/1 var(--sans);
+	pointer-events: none;
+}
+
+#widgetbar .wg[data-widget='claude-projects/new'] {
+	background: transparent;
+	color: var(--t1);
+	border-radius: var(--r-ctl);
+}
+
+#widgetbar .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible),
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab:is(:hover, :focus-visible) {
+	background: var(--raise);
+	color: var(--t1);
+}
+
+/* Tern clips widget paint at the footer even when its hit target moves.
+   Paint the rail icon locally; the native widget still owns the action and label. */
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar {
+	z-index: 10;
+}
+
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing):has(.wg[data-widget='claude-projects/new']) {
+	z-index: 20;
+}
+
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing) .wg[data-widget='claude-projects/new'] {
+	position: fixed;
+	top: var(--claude-projects-top);
+	left: var(--claude-project-add-x);
+	width: var(--claude-project-add-size);
+	height: var(--claude-project-add-size);
+	padding: 0;
+	opacity: 0;
+}
+
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before {
+	content: "+";
+	position: absolute;
+	top: var(--claude-projects-top);
+	left: var(--claude-project-add-x);
+	width: var(--claude-project-add-size);
+	height: var(--claude-project-add-size);
+	border-radius: var(--r-ctl);
+	color: var(--t3);
+	font: 400 20px/28px var(--sans);
+	text-align: center;
+	pointer-events: none;
+}
+
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
+html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before {
+	color: var(--t1);
+	background: var(--raise);
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-add {
