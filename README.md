@@ -16,11 +16,13 @@ system, light or dark appearance. It also installs the Effort UI extension in
 the default omp profile. For a different profile, pass `-OmpAgentDir`; `-ConfigDir`
 overrides `TERN_CONFIG_DIR`. Restart existing omp sessions to load the extension.
 
-Click **+** beside **Projects** to create a Tern session with its own tabs.
-**Projects** opens the session switcher; **New** opens a tab in the current
-project. The installer adds the shortcut without changing your other widgets.
-If the widget bar or plugins are disabled, the command palette still offers
-**New session** (`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS).
+Click **+** beside **Projects**, enter a name, then browse to a local folder
+and select **Create project here**. The first tab starts in that folder.
+Use **Enter folder path…** to jump directly to a directory. **Projects**
+switches sessions; **New** opens a tab in the current project.
+If the widget bar is hidden, use **New project…** from the command palette
+(`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
+with plugins disabled, use Tern's built-in **New session** instead.
 Stencil account, Files, Inbox, and Settings sit at the bottom.
 
 Code uses a compact editor above the model and effort row. Chat uses a
