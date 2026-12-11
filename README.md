@@ -6,7 +6,7 @@ Claude Desktop-inspired workspaces for **Tern + omp**. A projects sidebar, separ
 
 ## Install
 
-You need [Tern](https://docs.stencil.so/tern/guide/getting-started.md), [omp](https://github.com/can1357/oh-my-pi), Git, and [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell). This is a private repo, so authenticate with GitHub before cloning.
+You need [Tern](https://docs.stencil.so/tern/guide/getting-started.md), [omp](https://github.com/can1357/oh-my-pi), Git, and [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell).
 
 ```powershell
 git clone https://github.com/cpz/tern-claude-theme.git
@@ -28,6 +28,16 @@ In Tern, run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux), or restart 
 - **Model** opens omp’s model picker. **Effort** previews the supported levels as you drag and applies the selection on release. **Esc** cancels.
 - **Widgets** is the bottom-panel icon beside Settings. It can restore the widget bar even after you hide it.
 
+## In motion
+
+**Switch projects**
+
+![Tern slides between Notebook and Studio, each with its own draft](assets/project-switch.gif)
+
+**Adjust Effort**
+
+![The Effort slider previews levels while dragging and applies Extra high on release](assets/effort-slider.gif)
+
 <details>
 <summary>Install details</summary>
 
@@ -37,4 +47,4 @@ If the widget bar is hidden, use **New project…** from the command palette. On
 
 </details>
 
-Screenshots show demo sessions in Tern. Independent theme, not affiliated with Anthropic or Stencil. [Tern custom theme guide](https://docs.stencil.so/tern/guides/themes.md).
+Screenshots and recordings show demo sessions in Tern. Independent theme, not affiliated with Anthropic or Stencil. [Tern custom theme guide](https://docs.stencil.so/tern/guides/themes.md).
