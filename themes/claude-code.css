@@ -660,6 +660,55 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	animation: claude-fade-in var(--claude-motion-snap) ease-out backwards;
 }
 
+/* Claude keeps the latest reply's Copy visible and reveals older actions on hover. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] {
+	& :is([data-role='omp.user'] > .sf-card-body, [data-chat-part='reply']) > .sf-row:has(> .sf-act) {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--claude-motion-fast) cubic-bezier(.32, .72, 0, 1);
+
+		& > .sf-act {
+			border-radius: 6px;
+			color: var(--t3);
+			transition: background-color var(--claude-motion-fast) ease-out,
+				color var(--claude-motion-fast) ease-out;
+		}
+
+		& > .sf-act:is(:hover, :focus-visible) {
+			background: var(--raise);
+			color: var(--t1);
+		}
+	}
+
+	& [data-chat-part='reply'] > .sf-row:has(> .sf-act) {
+		margin-inline-start: var(--claude-gutter);
+	}
+
+	& :is([data-role='omp.user'] > .sf-card-body, [data-chat-part='reply']):is(:hover, :focus-within) > .sf-row:has(> .sf-act) {
+		opacity: 1;
+		pointer-events: auto;
+		transition-duration: var(--claude-motion-snap);
+	}
+
+	& :is([data-role='omp.user'] > .sf-card-body, [data-chat-part='reply']):hover:not(:focus-within) > .sf-row:has(> .sf-act) {
+		transition-delay: 100ms;
+	}
+
+	& [data-chat-part='reply']:not(:has(~ :is([data-chat-part='prompt'], [data-chat-part='reply']))) > .sf-row:has(> .sf-act) {
+		opacity: 1;
+		pointer-events: auto;
+
+		& > :not(.sf-act) {
+			opacity: 0;
+			transition: opacity var(--claude-motion-fast) ease-out;
+		}
+	}
+
+	& [data-chat-part='reply']:is(:hover, :focus-within) > .sf-row:has(> .sf-act) > :not(.sf-act) {
+		opacity: 1;
+	}
+}
+
 /* Reveal the body without animating its layout or restarting on output. */
 .sf-main.sf-chat-reader[data-surface='omp.session'] :is(
 	.sf-work-open,
@@ -842,7 +891,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	font-size: 15px;
 	line-height: 1.45;
 	max-width: 104ch;
-	padding-inline: 16px;
+	padding-inline: var(--claude-gutter);
 }
 
 [data-surface='omp.session'] [data-role='omp.assistant'] .sf-md :is(code, pre),
