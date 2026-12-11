@@ -20,15 +20,17 @@
 	transform: translateY(var(--claude-home-drop));
 }
 
-.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] > * {
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] > :not(.sf-image) {
 	display: none;
 }
 
-.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::before {
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] > .sf-image {
 	animation: claude-reveal var(--claude-motion-sheet) var(--claude-motion-out) backwards;
-	content: "✺";
-	font: 36px/1 'Segoe UI Symbol', var(--sans);
-	color: var(--accent);
+}
+
+/* Show omp's own SVG and palette without the dark sheen over the mark. */
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] .sf-img-over {
+	display: none;
 }
 
 .sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::after {
