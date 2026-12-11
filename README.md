@@ -41,8 +41,9 @@ header. Split panes keep Tern's own controls.
 
 The theme also gives model selection (including first-run setup), Settings and
 context menus an opaque surface that matches the selected appearance.
-Menus, dialogs, new turns and the Chat welcome use Claude-style motion. The
-theme keeps Tern’s native rendering of streamed text.
+Menus, dialogs, tool details, drag targets, image attachments and the Chat
+welcome use Claude-style motion. The working indicator uses a breathing halo;
+Tern still owns its state and renders streamed text.
 
 The visual references are Claude Desktop's Code, Chat, and Home screens and the installed Windows renderer. Code blocks and omp tool previews share the built-in **Claude Light / Claude Dark** syntax colors instead of inheriting omp's base theme. The theme uses Anthropic fonts if present locally and system fallbacks otherwise. Tern's controls use different markup, so this is a port, not a direct import of the app bundle. No original app assets are included in this repository.
 
