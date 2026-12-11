@@ -115,7 +115,10 @@ browse = function(request, cx, dir, base, typed)
 		for _, child in children do
 			table.insert(items, { label = child, icon = "folder", dir = join(here, child), group = "Folders" })
 		end
-		next_cx:pick({ placeholder = "Project folder", icon = "folder", action = "select", items = items })
+		-- The path in the first row can be truncated before the final component.
+		local folder = here:match(if windows then "[^/\\]+$" else "[^/]+$") or here
+		local hint = "Project folder · " .. folder
+		next_cx:pick({ placeholder = hint, icon = "folder", action = "select", items = items })
 			:next(function(item, _, choice_cx)
 				if not item or not is_current(request, choice_cx) then return end
 				if item.create then
