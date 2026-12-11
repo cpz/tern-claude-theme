@@ -1,6 +1,39 @@
 local form_pane
 local scheme = "claude-project-form:"
 
+local project_id
+local project_motion
+local alternate_motion = false
+
+-- window_start does not run again on Reload settings.
+tern.timer(0, function(cx)
+	local project = cx and cx.sessions:current()
+	if project and not project_id then project_id = project.id end
+end)
+
+tern.on("focus", function(_, cx)
+	local project = cx.sessions:current()
+	if not project or project.id == project_id then return end
+	local previous = project_id
+	project_id = project.id
+	if not previous then return end
+
+	local direction = "next"
+	for _, entry in cx.sessions:list() do
+		if entry.id == previous then break end
+		if entry.id == project.id then
+			direction = "prev"
+			break
+		end
+	end
+
+	-- Custom tones are CSS attributes. Reuse this per-window widget rather
+	-- than attaching a sheet to other windows or replaying motion on tab focus.
+	alternate_motion = not alternate_motion
+	project_motion = "claude-" .. direction .. (if alternate_motion then "-a" else "-b")
+	tern.chrome.refresh()
+end)
+
 -- Only the currently open form can submit. Other links using this private
 -- scheme are swallowed rather than handed to the system.
 tern.route.link(function(link, cx)
@@ -55,6 +88,7 @@ tern.chrome.widget("new", {
 		return {
 			text = "New project",
 			title = "New project (Tern session)",
+			tone = project_motion,
 			command = "plugin.claude-projects.new",
 		}
 	end,
