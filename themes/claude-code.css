@@ -320,18 +320,6 @@ html.lay-rail.tabs-v:not(.tn-phone) {
 	& #panel > .tn-stage {
 		animation: var(--claude-project-frame, none) var(--claude-motion-base) ease-out backwards;
 	}
-
-	&:has(.wg[data-widget='claude-projects/new']:is([data-tone='claude-next-a'], [data-tone='claude-prev-a'])) {
-		--claude-project-frame: claude-project-in-a;
-	}
-
-	&:has(.wg[data-widget='claude-projects/new']:is([data-tone='claude-next-b'], [data-tone='claude-prev-b'])) {
-		--claude-project-frame: claude-project-in-b;
-	}
-
-	&:has(.wg[data-widget='claude-projects/new'][data-tone^='claude-prev-']) {
-		--claude-project-slide: -12px;
-	}
 }
 
 @media (max-width: 900px) {
@@ -508,6 +496,12 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar
 	:is(.tb-add, .tn-session-tab, .tb-files, .tn-ib-badge, .tb-set, .tn-peers) {
 	animation: claude-rail-controls-in var(--claude-rail-duration) var(--claude-rail-ease) backwards;
+}
+
+.ft-head .ft-plugin[data-plugin='claude-projects'][data-id='widget-bar'] {
+	opacity: 1;
+	scale: 1;
+	pointer-events: auto;
 }
 
 /* A lone chat uses the window chrome; keep pane controls in actual splits. */
