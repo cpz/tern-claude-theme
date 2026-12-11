@@ -641,9 +641,10 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill {
-	background: linear-gradient(90deg,
-		color-mix(in srgb, var(--claude-effort-charge) 58%, var(--pop-bg)),
-		var(--claude-effort-charge));
+	/* Tween the pigment under a fixed highlight, not custom properties. */
+	background-color: var(--claude-effort-charge);
+	background-image: linear-gradient(90deg, color-mix(in srgb, var(--pop-bg) 42%, transparent), transparent);
+	transition: background-color 160ms ease-out;
 	border-radius: inherit;
 	box-shadow: none;
 	animation: none;
@@ -668,22 +669,26 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Extra high'] {
 	--claude-effort-charge: light-dark(#888edd, #594099);
-	--claude-effort-hot: light-dark(#c6c0f3, #bdacf5);
-	--claude-effort-heat: 0.48;
+	--claude-effort-ripple-opacity: 0.6;
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Max'] {
 	--claude-effort-charge: light-dark(#8964c4, #9e80eb);
-	--claude-effort-hot: light-dark(#fbedf1, #ece4ff);
-	--claude-effort-heat: 0.9;
+	--claude-effort-ripple-opacity: 1;
 }
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) .pk-lv-fill::before {
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) {
+	--claude-effort-ripple-play: running;
+}
+
+.sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	background: flux(var(--claude-effort-heat), var(--claude-effort-hot), var(--claude-effort-charge));
+	background: flux(0.9, light-dark(#fbedf1, #ece4ff), light-dark(#8964c4, #9e80eb));
+	opacity: var(--claude-effort-ripple-opacity, 0);
+	transition: opacity 180ms ease-out;
 	/* Confine the right-to-left energy to the reference's tiled reveal. */
 	transform: scaleX(-1);
 	mask-image: linear-gradient(90deg, #000 22%, transparent 85%),
@@ -691,6 +696,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 		repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
 	mask-composite: intersect;
 	animation: claude-effort-ripple 60s linear infinite;
+	animation-play-state: var(--claude-effort-ripple-play, paused);
 }
 
 .sf-paused .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::before {
