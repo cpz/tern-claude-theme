@@ -190,12 +190,17 @@
 	animation: claude-fade-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
 }
 
+/* Fade the real drop zone and its label together without shifting the target. */
 .tn-drop.on {
-	animation: claude-drop-in var(--claude-motion-base) var(--claude-motion-out) backwards;
+	animation: claude-fade-in var(--claude-motion-base) var(--claude-motion-out) backwards;
 }
 
 .tn-drop.on .tn-drop-l {
-	animation: claude-drop-label-in var(--claude-motion-base) var(--claude-motion-out) backwards;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--accent-fill);
+	color: #fff;
+	font: 500 14px/17px var(--sans);
 }
 
 :is(.tn-session-tab, .tn-vtab, .tn-ib-row, .tn-ib-x, .tn-ib-clear, .tn-bn-card, .tn-bn-x,
@@ -233,16 +238,8 @@
 	from { opacity: 0; }
 }
 
-@keyframes claude-drop-in {
-	from { opacity: 0; scale: 1.005; }
-}
-
-@keyframes claude-drop-label-in {
-	from { opacity: 0; translate: 0 12px; }
-}
-
 @keyframes claude-attachment-in {
-	from { opacity: 0; filter: blur(2px); scale: .8; }
+	from { opacity: 0; scale: .94; }
 }
 
 @keyframes claude-disclose {
@@ -643,7 +640,30 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 .sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.editor'] > .sf-row.wrap > :is(
 	.sf-attachment, .sf-card:has(.sf-image)
 ) {
-	animation: claude-attachment-in var(--claude-motion-base) var(--claude-motion-out) 50ms backwards;
+	transform-origin: left center;
+	animation: claude-attachment-in 180ms cubic-bezier(.215, .61, .355, 1) backwards;
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.editor'] > .sf-row.wrap > .sf-card:has(.sf-image.sf-annotate) {
+	--claude-thumbnail-size: 52px;
+	min-height: 60px;
+	border: 1px solid var(--claude-divider);
+	border-radius: 12px;
+	background: light-dark(#f6f6f6, #393939);
+
+	& .sf-image.sf-annotate {
+		width: var(--claude-thumbnail-size);
+		height: var(--claude-thumbnail-size);
+		border-radius: 8px;
+	}
+
+	& .sf-annotate .sf-img-frame {
+		width: var(--claude-thumbnail-size);
+		height: var(--claude-thumbnail-size);
+		max-width: none;
+		max-height: none;
+		object-fit: contain;
+	}
 }
 
 /* Move only the Reader control; Tern still owns its dock offset, scroll

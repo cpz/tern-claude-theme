@@ -30,6 +30,7 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 - **Model** opens a compact, searchable menu with omp’s models, providers, and roles. **Effort** previews the supported levels as you drag and applies the selection on release. **Esc** cancels.
 - **Widgets** is the bottom-panel icon beside Settings. It can restore the widget bar even after you hide it.
 - [**Back to latest**](assets/jump-to-latest.png) is the down arrow above the composer when you scroll up in a long chat.
+- [**Image attachments**](assets/attachments.png) appear as thumbnails when dropped onto the composer’s **Attach** target. Click a thumbnail to open Tern’s annotator.
 
 ## In motion
 
