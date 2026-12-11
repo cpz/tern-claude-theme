@@ -1,0 +1,6 @@
+schema = 1
+id = "claude-projects"
+name = "Claude Projects"
+version = "1.0.0"
+description = "A New project shortcut for Tern sessions."
+window = "window.luau"

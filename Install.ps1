@@ -41,10 +41,22 @@ foreach ($key in $preset.Keys) {
     }
 }
 
+$projectWidget = 'claude-projects/new'
+if (-not ($settings['widgets'] | Where-Object { $_.id -ceq $projectWidget })) {
+    $widgets = @($settings['widgets'] | Where-Object { $null -ne $_ })
+    $settings['widgets'] = @([ordered]@{ id = $projectWidget }) + $widgets
+    $changed = $true
+}
+
 $themeDir = Join-Path $ConfigDir 'themes'
 [IO.Directory]::CreateDirectory($themeDir) | Out-Null
 foreach ($file in 'claude-code.css', 'claude-code-dark.css', 'claude-chat.css', 'claude-chat-dark.css') {
     [IO.File]::Copy((Join-Path $PSScriptRoot "themes/$file"), (Join-Path $themeDir $file), $true)
+}
+$projectsDir = Join-Path $ConfigDir 'plugins/claude-projects'
+[IO.Directory]::CreateDirectory($projectsDir) | Out-Null
+foreach ($file in 'plugin.toml', 'window.luau') {
+    [IO.File]::Copy((Join-Path $PSScriptRoot "tern-projects/$file"), (Join-Path $projectsDir $file), $true)
 }
 if (-not $OmpAgentDir) {
     if ($env:PI_CODING_AGENT_DIR) { $OmpAgentDir = $env:PI_CODING_AGENT_DIR }
