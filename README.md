@@ -24,9 +24,8 @@ sessions; **New** opens a tab in the current project.
 If the widget bar is hidden, use **New project…** from the command palette
 (`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
 with plugins disabled, use Tern's built-in **New session** instead.
-Stencil account, Files, Inbox, and Settings sit at the bottom.
-Open **Files** and click **Show/hide widget bar** (the bottom-panel icon in
-the Files toolbar) to turn the widget bar off or back on.
+Stencil account, Files, Inbox, and Settings sit at the bottom. Click the
+bottom-panel icon next to **Settings** to show or hide the widget bar.
 
 The rail and chat move together when you show or hide the sidebar. Project
 groups unfold in place. Switching projects slides the workspace in from the
