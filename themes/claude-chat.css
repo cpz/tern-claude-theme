@@ -25,12 +25,14 @@
 }
 
 .sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::before {
+	animation: claude-reveal var(--claude-motion-sheet) var(--claude-motion-out) backwards;
 	content: "✺";
 	font: 36px/1 'Segoe UI Symbol', var(--sans);
 	color: var(--accent);
 }
 
 .sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup']::after {
+	animation: claude-reveal var(--claude-motion-sheet) var(--claude-motion-out) var(--claude-motion-fast) backwards;
 	content: "You’re here!";
 	font: 40px/1.2 var(--claude-serif);
 	color: var(--t1);
@@ -42,6 +44,7 @@
 
 .sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session']:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
 	transform: translateY(var(--claude-home-drop));
+	animation: claude-reveal var(--claude-motion-sheet) var(--claude-motion-out) var(--claude-motion-snap) backwards;
 }
 
 .sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
@@ -54,6 +57,7 @@
 
 .sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.composer.context']:not([data-level='warn'], [data-level='bad']) {
 	opacity: 0;
+	transition: opacity var(--claude-motion-snap) var(--claude-motion-out);
 }
 
 .sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-col[data-role^='omp.editor']:hover [data-role='omp.composer.context'],

@@ -32,15 +32,17 @@ centered 768px reading column by default; Tern's **Chat width → Full width**
 still expands them to fit the pane. **Model** opens omp's model picker (`Alt+P`).
 The effort button shows the active level. Its popover is a single **Faster ↔
 Smarter** slider that snaps to levels supported by the active model. The title
-and fill preview the level as you drag; releasing applies it. Extra high and Max
-add a moving ripple. Use arrow keys to move the slider. `/effort` opens omp's
-built-in list, and `Shift+Tab` cycles effort.
+rolls in the direction you drag, and the fill changes color with it. Releasing
+applies the level. Extra high and Max add a moving ripple. Use arrow keys to
+move the slider. `/effort` opens omp’s built-in list, and `Shift+Tab` cycles effort.
 When viewing a subagent, omp's existing model/effort controls remain in use.
 An unsplit chat uses the window controls without a separate draggable pane
 header. Split panes keep Tern's own controls.
 
 The theme also gives model selection (including first-run setup), Settings and
 context menus an opaque surface that matches the selected appearance.
+Menus, dialogs, new turns and the Chat welcome use Claude-style motion. The
+theme keeps Tern’s native rendering of streamed text.
 
 The visual references are Claude Desktop's Code, Chat, and Home screens and the installed Windows renderer. Code blocks and omp tool previews share the built-in **Claude Light / Claude Dark** syntax colors instead of inheriting omp's base theme. The theme uses Anthropic fonts if present locally and system fallbacks otherwise. Tern's controls use different markup, so this is a port, not a direct import of the app bundle. No original app assets are included in this repository.
 

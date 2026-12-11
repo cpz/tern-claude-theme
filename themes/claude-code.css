@@ -91,6 +91,11 @@
 	--claude-home-measure: var(--claude-chat-measure);
 	--claude-link: light-dark(#184e95, #9fc5f4);
 	--claude-gutter: 16px;
+	--claude-motion-fast: 60ms;
+	--claude-motion-snap: 120ms;
+	--claude-motion-base: 200ms;
+	--claude-motion-sheet: 300ms;
+	--claude-motion-out: cubic-bezier(.165, .84, .44, 1);
 	--sans: 'anthropic-sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	--claude-serif: 'anthropic-serif', Georgia, 'Times New Roman', serif;
 	--omp-mdHeading: var(--t1);
@@ -159,6 +164,54 @@
 .tn-bn .tn-bn-x {
 	background: var(--pop-bg);
 	color: var(--t2);
+}
+
+/* Use independent transforms so Tern still positions its sheets. */
+:is(.pk-sheet, .pop, .tn-ib) {
+	animation: claude-menu-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
+}
+
+.sf-picker.at-composer:not(.drop) .pk-sheet {
+	transform-origin: bottom right;
+}
+
+:is(.tn-cmdk, .pf.sheet, .sf-ov-card) {
+	animation: claude-sheet-in var(--claude-motion-sheet) var(--claude-motion-out) backwards;
+}
+
+.tn-bn .tn-bn-card {
+	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
+}
+
+:is(.tn-session-tab, .tn-vtab, .tn-ib-row, .tn-ib-x, .tn-ib-clear, .tn-bn-card, .tn-bn-x,
+	#widgetbar .wg[data-widget='claude-projects/new'], [data-role='claude.effort.trigger'],
+	[data-role='omp.composer.bar'] > [data-role='omp.composer.model']) {
+	transition: background-color var(--claude-motion-fast) ease-out, color var(--claude-motion-fast) ease-out;
+}
+
+[data-role='omp.composer.bar'] :is([data-role='omp.composer.send'] > .kbd, [data-role='omp.composer.stop']) {
+	transition: background-color var(--claude-motion-fast) ease-out, color var(--claude-motion-fast) ease-out,
+		scale var(--claude-motion-fast) var(--claude-motion-out);
+}
+
+[data-role='omp.composer.bar'] :is([data-role='omp.composer.send']:active > .kbd, [data-role='omp.composer.stop']:active) {
+	scale: .96;
+}
+
+@keyframes claude-menu-in {
+	from { opacity: 0; scale: .98; }
+}
+
+@keyframes claude-sheet-in {
+	from { opacity: 0; translate: 0 4px; scale: .98; }
+}
+
+@keyframes claude-reveal {
+	from { opacity: 0; translate: 0 4px; }
+}
+
+@keyframes claude-arrive {
+	from { opacity: .25; }
 }
 
 /* The rail contains Tern sessions; their existing tab rows are the chats. */
@@ -294,6 +347,7 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.e
 	font: 400 20px/28px var(--sans);
 	text-align: center;
 	pointer-events: none;
+	transition: background-color var(--claude-motion-fast) ease-out, color var(--claude-motion-fast) ease-out;
 }
 
 html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
@@ -385,6 +439,15 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	gap: 18px;
 	padding-top: 24px;
 	padding-inline: var(--claude-gutter);
+}
+
+/* Animate the arrival, not each token or update in an existing reply. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] :is([data-chat-part='prompt'], [data-chat-part='reply']) {
+	animation: claude-arrive var(--claude-motion-snap) var(--claude-motion-out) backwards;
+}
+
+.sf-main.sf-chat-reader[data-surface='omp.session'] .sf-work-open {
+	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
 }
 
 /* The welcome card also holds the live dock slot. Remove the ornaments,
@@ -576,6 +639,47 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	background: var(--pop-bg);
 	box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
 	-stencil-rim: none;
+	--claude-effort-charge: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
+}
+
+/* Keep the outgoing letterforms in place while the native preview changes.
+   The header's otherwise unused generated boxes are the eight persistent
+   labels; the slider and dialog still supply their own accessible text. */
+.sf-picker[data-role='claude.effort.popover'] .pk-sheet {
+	& :is(.pk-head, .pk-title, .pk-title .t) {
+		position: static;
+	}
+
+	&::before, &::after,
+	& .pk-head::before, & .pk-head::after,
+	& .pk-title::before, & .pk-title::after,
+	& .pk-title .t::before, & .pk-title .t::after {
+		position: absolute;
+		inset-inline: calc(14px + 3.45em) 14px;
+		top: 6px;
+		z-index: 1;
+		visibility: visible;
+		color: var(--t2);
+		font: 500 13px/21px var(--sans);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		pointer-events: none;
+		opacity: var(--roll-visible);
+		filter: blur(calc(2px * (1 - var(--roll-visible))));
+		translate: 0 clamp(-.55em, calc(.55em * (var(--roll-slot) - var(--roll-current, 0))), .55em);
+		transition: opacity var(--claude-motion-base) ease-out, translate var(--claude-motion-base) ease-out,
+			filter var(--claude-motion-base) ease-out;
+	}
+
+	&::before { content: "Off"; --roll-slot: 0; --roll-visible: var(--roll-off, 0); }
+	&::after { content: "Auto"; --roll-slot: 1; --roll-visible: var(--roll-auto, 0); }
+	& .pk-head::before { content: "Minimal"; --roll-slot: 2; --roll-visible: var(--roll-minimal, 0); }
+	& .pk-head::after { content: "Low"; --roll-slot: 3; --roll-visible: var(--roll-low, 0); }
+	& .pk-title::before { content: "Medium"; --roll-slot: 4; --roll-visible: var(--roll-medium, 0); }
+	& .pk-title::after { content: "High"; --roll-slot: 5; --roll-visible: var(--roll-high, 0); }
+	& .pk-title .t::before { content: "Extra high"; --roll-slot: 6; --roll-visible: var(--roll-xhigh, 0); }
+	& .pk-title .t::after { content: "Max"; --roll-slot: 7; --roll-visible: var(--roll-max, 0); }
 }
 
 /* The native picker moors its origin at the left edge of the composer. */
@@ -638,7 +742,6 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track {
-	--claude-effort-charge: color-mix(in srgb, var(--t1) 20%, var(--pop-bg));
 	position: relative;
 	isolation: isolate;
 	overflow: visible;
@@ -659,7 +762,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext]::before {
-	content: "Effort · " attr(aria-valuetext);
+	content: var(--claude-effort-prefix, "Effort · " attr(aria-valuetext));
 	position: absolute;
 	top: calc(0px - var(--claude-effort-head));
 	inset-inline: 0;
@@ -682,35 +785,68 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-peers-nm {
 	animation: none;
 }
 
-/* Use the named level, not its position on a model's supported ladder. */
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Auto'] {
-	--claude-effort-charge: light-dark(#8999bf, #68759c);
-}
+/* Use names rather than slots on the active model's supported ladder. */
+.sf-picker[data-role='claude.effort.popover'] .pk-sheet {
+	&:has(.pk-lv-track:is([aria-valuetext='Off'], [aria-valuetext='Auto'], [aria-valuetext='Minimal'],
+		[aria-valuetext='Low'], [aria-valuetext='Medium'], [aria-valuetext='High'],
+		[aria-valuetext='Extra high'], [aria-valuetext='Max'])) {
+		--claude-effort-prefix: "Effort ·";
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Minimal'], [aria-valuetext='Low']) {
-	--claude-effort-charge: light-dark(#78a7d2, #5d8bb7);
-}
+	&:has(.pk-lv-track[aria-valuetext='Off']) {
+		--roll-current: 0;
+		--roll-off: 1;
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Medium'] {
-	--claude-effort-charge: light-dark(#7d8fdb, #7085cf);
-}
+	&:has(.pk-lv-track[aria-valuetext='Auto']) {
+		--roll-current: 1;
+		--roll-auto: 1;
+		--claude-effort-charge: light-dark(#8999bf, #68759c);
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='High'] {
-	--claude-effort-charge: light-dark(#8975ce, #8871ce);
-}
+	&:has(.pk-lv-track:is([aria-valuetext='Minimal'], [aria-valuetext='Low'])) {
+		--claude-effort-charge: light-dark(#78a7d2, #5d8bb7);
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Extra high'] {
-	--claude-effort-charge: light-dark(#888edd, #594099);
-	--claude-effort-ripple-opacity: 0.6;
-}
+	&:has(.pk-lv-track[aria-valuetext='Minimal']) {
+		--roll-current: 2;
+		--roll-minimal: 1;
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track[aria-valuetext='Max'] {
-	--claude-effort-charge: light-dark(#8964c4, #9e80eb);
-	--claude-effort-ripple-opacity: 1;
-}
+	&:has(.pk-lv-track[aria-valuetext='Low']) {
+		--roll-current: 3;
+		--roll-low: 1;
+	}
 
-.sf-picker[data-role='claude.effort.popover'] .pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max']) {
-	--claude-effort-ripple-play: running;
+	&:has(.pk-lv-track[aria-valuetext='Medium']) {
+		--roll-current: 4;
+		--roll-medium: 1;
+		--claude-effort-charge: light-dark(#7d8fdb, #7085cf);
+	}
+
+	&:has(.pk-lv-track[aria-valuetext='High']) {
+		--roll-current: 5;
+		--roll-high: 1;
+		--claude-effort-charge: light-dark(#8975ce, #8871ce);
+	}
+
+	&:has(.pk-lv-track[aria-valuetext='Extra high']) {
+		--roll-current: 6;
+		--roll-xhigh: 1;
+		--claude-effort-charge: light-dark(#888edd, #594099);
+		--claude-effort-ripple-opacity: .6;
+	}
+
+	&:has(.pk-lv-track[aria-valuetext='Max']) {
+		--roll-current: 7;
+		--roll-max: 1;
+		--claude-effort-charge: light-dark(#8964c4, #9e80eb);
+		--claude-effort-ripple-opacity: 1;
+	}
+
+	&:has(.pk-lv-track:is([aria-valuetext='Extra high'], [aria-valuetext='Max'])) {
+		--claude-effort-ripple-play: running;
+	}
 }
 
 .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::before {
