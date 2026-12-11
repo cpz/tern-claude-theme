@@ -48,3 +48,7 @@ If the widget bar is hidden, use **New project…** from the command palette. On
 </details>
 
 Screenshots and recordings show demo sessions in Tern. Independent theme, not affiliated with Anthropic or Stencil. [Tern custom theme guide](https://docs.stencil.so/tern/guides/themes.md).
+
+## License
+
+[MIT](LICENSE)
