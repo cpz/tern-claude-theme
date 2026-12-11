@@ -6,17 +6,19 @@ Claude Desktop-inspired workspaces for **Tern + omp**. A projects sidebar, separ
 
 ## Install
 
-You need [Tern](https://docs.stencil.so/tern/guide/getting-started.md), [omp](https://github.com/can1357/oh-my-pi), Git, and [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell).
+On **Windows, macOS or Linux**, install [Tern](https://docs.stencil.so/tern/guide/getting-started.md), [omp](https://github.com/can1357/oh-my-pi) (Tern can manage it for you), Git and [Python 3.10+](https://www.python.org/downloads/). No PowerShell 7 or pip packages required.
 
-```powershell
+```shell
 git clone https://github.com/cpz/tern-claude-theme.git
 cd tern-claude-theme
-pwsh -NoProfile -File ./Install.ps1 -Workspace Chat
+python3 install.py --workspace Chat
 ```
 
-In Tern, run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux), or restart Tern. On first install, start a new omp session to load the Effort extension.
+**Windows:** Use `py -3 install.py --workspace Chat` for the last line.
 
-**Prefer Code?** Use `-Workspace Code` on the last line. **Already installed?** Run `git pull --ff-only` in the same folder and rerun that line with your preferred preset.
+In Tern's command palette, run **Reload settings**, or restart Tern. Then start a new omp session to load the Effort extension.
+
+**Prefer Code?** Use `--workspace Code`. **Updating?** Run `git pull --ff-only` in the same folder and repeat the install command.
 
 ## Chat or Code
 
@@ -41,9 +43,19 @@ In Tern, run **Reload settings** (`Ctrl+Shift+F5` on Windows/Linux), or restart 
 <details>
 <summary>Install details</summary>
 
-The installer selects both palettes, Rail, side tabs and Reader, and enables work and reasoning folds. It preserves unrelated settings and your system/light/dark appearance preference. Use `-ConfigDir` for a different Tern profile or `-OmpAgentDir` for a different omp profile.
+The installer selects both palettes, Rail, side tabs and Reader, and enables work and reasoning folds. It preserves unrelated settings and the system/light/dark appearance preference.
+
+| Platform | Default Tern configuration directory |
+| --- | --- |
+| Windows | `%APPDATA%\Tern` |
+| macOS | `~/Library/Application Support/Tern` |
+| Linux | `$XDG_CONFIG_HOME/tern` or `~/.config/tern` |
+
+It honors `TERN_CONFIG_DIR` and uses `omp config path` to find the active omp profile. With Tern-managed omp off `PATH`, it uses the default agent directory (`~/.omp/agent`, or the configured `PI_CONFIG_DIR` / `PI_CODING_AGENT_DIR`). For a custom Tern directory or a separately launched omp profile, pass `--config-dir PATH` or `--omp-agent-dir PATH`.
 
 If the widget bar is hidden, use **New project…** from the command palette. On a remote host or with plugins disabled, use Tern’s native **New session** instead.
+
+**iOS / Android:** Copy all four CSS files from `themes/` to the [Themes folder on the device](https://docs.stencil.so/tern/guides/themes.md#where-themes-live) and choose the palette in Tern. The desktop project controls and the omp extension are not installed on the device.
 
 </details>
 
