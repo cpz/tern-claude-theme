@@ -17,9 +17,10 @@ the default omp profile. For a different profile, pass `-OmpAgentDir`; `-ConfigD
 overrides `TERN_CONFIG_DIR`. Restart existing omp sessions to load the extension.
 
 Click **+** beside **Projects** to open the **New project** dialog.
-Set the name and local folder in either order. Paste a path or use **Browse**
-to navigate folders inside the dialog. **Create project** opens the first tab
-in that folder. **Projects** switches sessions; **New** opens a tab in the current project.
+Paste a local folder path or use **Browse** to navigate inside the dialog.
+The project takes the folder's name unless you enter your own.
+**Create project** opens the first tab in that folder. **Projects** switches
+sessions; **New** opens a tab in the current project.
 If the widget bar is hidden, use **New project…** from the command palette
 (`Ctrl+Shift+P` on Windows/Linux, `Cmd+K` on macOS). On a remote host or
 with plugins disabled, use Tern's built-in **New session** instead.

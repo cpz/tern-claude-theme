@@ -82,19 +82,28 @@ local function focus(state, field, cx)
 	cx:frame({ { "focus", fields[field] } })
 end
 
+local function suggest_name(state, path)
+	if state.custom_name then return end
+	local leaf = path and path:match(if windows then "([^/\\]+)[/\\]*$" else "([^/]+)/*$") or ""
+	local text = if leaf == "." or leaf == ".." then "" else leaf:gsub("[%z\r\n]", " ")
+	local name = state.name
+	if name.text ~= text then
+		name.text, name.cursor, name.anchor, name.error = text, length(text), nil, nil
+	end
+end
+
 local function changed(state, field)
 	state[field].error = nil
 	if field == "folder" or state.work == "create" then state.work = nil end
-	if field == "folder" then state.entries, state.selected = nil, nil end
+	if field == "folder" then
+		state.entries, state.selected = nil, nil
+		suggest_name(state, resolve_path(state.base, state.folder.text))
+	else
+		state.custom_name = state.name.text:find("%S") ~= nil
+	end
 end
 
 local function directory(state, kind, cx)
-	local name = state.name.text:match("^%s*(.-)%s*$")
-	if kind == "create" and name == "" then
-		state.name.error = "Enter a project name."
-		focus(state, "name", cx)
-		return
-	end
 	local path = resolve_path(state.base, state.folder.text)
 	if not path then
 		state.folder.error = "Enter a folder path."
@@ -117,11 +126,18 @@ local function directory(state, kind, cx)
 		state.work = nil
 		local here, rest
 		if result and result.status == 0 then here, rest = result.stdout:match("^([^%z]+)%z()") end
+		if here then suggest_name(state, here) end
 		if not here then
 			state.folder.error = "Couldn't open this folder."
 		elseif kind == "create" then
-			local data = tern.base64.encode(tern.json.encode({ name = name, folder = here }), { url = true })
-			cx:open("claude-project-form:" .. data, { window = state.window })
+			local name = state.name.text:match("^%s*(.-)%s*$")
+			if name == "" then
+				state.name.error = "Enter a project name."
+				focus(state, "name", cx)
+			else
+				local data = tern.base64.encode(tern.json.encode({ name = name, folder = here }), { url = true })
+				cx:open("claude-project-form:" .. data, { window = state.window })
+			end
 		else
 			local parent, start = result.stdout:match("([^%z]*)%z()", rest)
 			local entries = {}
@@ -141,6 +157,7 @@ local function open_entry(state, index, cx)
 	local entry = state.entries and state.entries[index]
 	if not entry then return end
 	state.folder.text, state.folder.cursor, state.folder.anchor = entry.path, length(entry.path), nil
+	suggest_name(state, entry.path)
 	focus(state, "folder", cx)
 	directory(state, "browse", cx)
 end
@@ -172,7 +189,7 @@ tern.block.define("form", {
 	end,
 	view = function(state)
 		local body = {
-			field(state, "name", "Project name", { placeholder = "Give your project a name" }),
+			field(state, "name", "Project name", { placeholder = "Defaults to the folder name" }),
 			field(state, "folder", "Project folder", {
 				placeholder = "Enter a local folder path", icon = "folder",
 				buttons = { { act = "browse", text = "Browse…", icon = "folder-open", disabled = state.work ~= nil } },
