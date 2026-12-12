@@ -91,12 +91,12 @@
 	--claude-home-measure: var(--claude-chat-measure);
 	--claude-link: light-dark(#184e95, #9fc5f4);
 	--claude-gutter: 16px;
-	--claude-motion-fast: 60ms;
-	--claude-motion-snap: 120ms;
-	--claude-motion-base: 200ms;
-	--claude-motion-sheet: 300ms;
-	--claude-motion-group: 150ms;
-	--claude-motion-slow: 450ms;
+	--claude-motion-fast: var(--claude-still, 60ms);
+	--claude-motion-snap: var(--claude-still, 120ms);
+	--claude-motion-base: var(--claude-still, 200ms);
+	--claude-motion-sheet: var(--claude-still, 300ms);
+	--claude-motion-group: var(--claude-still, 150ms);
+	--claude-motion-slow: var(--claude-still, 450ms);
 	--claude-motion-out: cubic-bezier(.165, .84, .44, 1);
 	--claude-motion-spring: cubic-bezier(.34, 1.3, .64, 1);
 	--sans: 'anthropic-sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -402,7 +402,7 @@ html.lay-rail.tabs-v:not(.tn-phone) {
 	--claude-projects-top: 117px;
 	--claude-project-add-size: 28px;
 	--claude-project-add-x: calc(var(--vt-w) - var(--claude-project-add-size) - 8px);
-	--claude-rail-duration: 180ms;
+	--claude-rail-duration: var(--claude-still, 180ms);
 	--claude-rail-ease: cubic-bezier(.32, .72, 0, 1);
 
 	/* Follow the native rail and its peek state without imposing new insets. */
@@ -520,7 +520,7 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editi
 	z-index: 20;
 }
 
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing) .wg[data-widget='claude-projects/new'] {
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing) .wg[data-widget='claude-projects/new'] {
 	position: fixed;
 	top: var(--claude-projects-top);
 	left: var(--claude-project-add-x);
@@ -530,7 +530,7 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editi
 	opacity: 0;
 }
 
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before {
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before {
 	content: "+";
 	position: absolute;
 	top: var(--claude-projects-top);
@@ -545,8 +545,8 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.e
 	transition: background-color var(--claude-motion-fast) ease-out, color var(--claude-motion-fast) ease-out;
 }
 
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before {
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before {
 	color: var(--t1);
 	background: var(--raise);
 }
@@ -667,7 +667,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 			pointer-events: auto;
 		}
 
-		& > .wg-row > :not(.wg[data-widget='claude-projects/widget-bar']) { display: none; }
+		& > .wg-row > :not(.wg[data-widget^='claude-projects/']) { display: none; }
 	}
 
 	& #widgetbar:not(.editing) .wg[data-widget='claude-projects/widget-bar'] {
@@ -691,6 +691,49 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 
 		& .wg-v { display: none; }
 		& :is(.wg-ico, .wg-ico > .ico) { width: 16px; height: 16px; }
+	}
+}
+
+/* Keep a single row of real widget actions beside Projects. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing)
+	.wg:is([data-widget='claude-projects/sessions'], [data-widget='claude-projects/session-rail']) {
+	position: fixed;
+	inset: var(--claude-projects-top) auto auto calc(var(--claude-project-add-x) - 60px);
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	opacity: 0;
+	pointer-events: auto;
+	&[data-widget='claude-projects/session-rail'] { left: calc(var(--claude-project-add-x) - 30px); }
+}
+
+/* Fixed widget hitboxes work above the footer, but the footer clips their
+   pixels. Draw the filter and split glyphs next to the native project label. */
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+		content: "≡";
+		font: 400 20px/28px var(--sans);
+		text-align: center;
+		position: absolute;
+		top: var(--claude-projects-top);
+		left: calc(var(--claude-project-add-x) - 60px);
+		width: 28px;
+		height: 28px;
+		border-radius: var(--r-ctl);
+		color: var(--t3);
+		pointer-events: none;
+		transition: color var(--claude-motion-fast) ease-out, background-color var(--claude-motion-fast) ease-out;
+	}
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+		left: calc(var(--claude-project-add-x) - 30px);
+		content: "◫";
+		font-size: 17px;
+	}
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::after {
+		background-color: var(--raise);
+		color: var(--t1);
 	}
 }
 
@@ -800,7 +843,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	.sf-attachment, .sf-card:has(.sf-image)
 ) {
 	transform-origin: left center;
-	animation: claude-attachment-in 180ms cubic-bezier(.215, .61, .355, 1) backwards;
+	animation: claude-attachment-in var(--claude-still, 180ms) cubic-bezier(.215, .61, .355, 1) backwards;
 }
 
 .sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='omp.editor'] > .sf-row.wrap > .sf-card:has(.sf-image.sf-annotate) {
@@ -869,6 +912,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	background: currentColor;
 	pointer-events: none;
 	animation: claude-working-halo 2.5s ease-in-out infinite;
+	animation-play-state: var(--claude-pause, running);
 }
 
 :is(.sf-paused, .sf-covered) .sf-dock.sf-chat-reader[data-surface='omp.session'] .sf-spindle::before {
@@ -1287,7 +1331,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	/* Tween the pigment under a fixed highlight, not custom properties. */
 	background-color: var(--claude-effort-charge);
 	background-image: linear-gradient(90deg, color-mix(in srgb, var(--pop-bg) 42%, transparent), transparent);
-	transition: background-color 160ms ease-out;
+	transition: background-color var(--claude-still, 160ms) ease-out;
 	border-radius: inherit;
 	box-shadow: none;
 	animation: none;
@@ -1364,7 +1408,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	pointer-events: none;
 	background: flux(0.9, light-dark(#fbedf1, #ece4ff), light-dark(#8964c4, #9e80eb));
 	opacity: var(--claude-effort-ripple-opacity, 0);
-	transition: opacity 180ms ease-out;
+	transition: opacity var(--claude-still, 180ms) ease-out;
 	/* Confine the right-to-left energy to the reference's tiled reveal. */
 	transform: scaleX(-1);
 	mask-image: linear-gradient(90deg, #000 22%, transparent 85%),
@@ -1372,7 +1416,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 		repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
 	mask-composite: intersect;
 	animation: claude-effort-ripple 60s linear infinite;
-	animation-play-state: var(--claude-effort-ripple-play, paused);
+	animation-play-state: var(--claude-pause, var(--claude-effort-ripple-play, paused));
 }
 
 .sf-paused .sf-picker[data-role='claude.effort.popover'] .pk-lv-fill::before {
@@ -1405,12 +1449,19 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	right: auto;
 }
 
-.sf-dock.sf-chat-reader[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
+.sf-dock.sf-chat-reader[data-surface='omp.session'] > .sf-col:has(> :is([data-role='claude.effort'], [data-role='claude.plus'])) {
 	position: relative;
 	z-index: 1;
 	width: min(calc(100% - 2 * var(--claude-gutter)), var(--rd-composer));
 	height: 0;
 	margin: -4px auto 0;
+}
+
+/* omp replaces the composer with native text editors and confirmation sheets.
+   The auxiliary buttons must not intercept Cancel, Submit or Open in editor. */
+.sf-dock.sf-chat-reader[data-surface='omp.session']:not(:has([data-role='omp.composer.bar']))
+	> .sf-col:has(> :is([data-role='claude.effort'], [data-role='claude.plus'])) {
+	display: none;
 }
 
 .sf-dock.sf-chat-reader[data-surface='omp.session'] [data-role='claude.effort'] {
@@ -1433,6 +1484,168 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 	display: none;
 }
 
+
+/* Docked task banners normally cover Chapters and the transcript controls. */
+html:has(#panel .tn-pane.edge-r [data-role='claude.rail']) #banners.tn-bn-stack {
+	top: auto;
+	bottom: 48px;
+}
+
+/* Composer + shares the below-editor band with Effort. Chips use their own
+   line, never writing over the folder, the model or the Send hitbox. */
+.sf-dock.sf-chat-reader[data-surface='omp.session'] {
+	&:has([data-role='claude.plus']) [data-role='omp.composer.bar'] { padding-inline-start: 34px; }
+
+	& [data-role='claude.plus'] {
+		position: absolute;
+		left: 10px;
+		right: 10px;
+		bottom: calc(20px + var(--claude-effort-drop, 0px));
+		pointer-events: none;
+	}
+
+	& [data-role='claude.plus.trigger'] {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		color: var(--t1);
+		font: 400 21px/1 var(--sans);
+		border-radius: var(--r-ctl);
+		background: transparent;
+		pointer-events: auto;
+		transition: background-color var(--claude-motion-fast) ease-out;
+	}
+
+	& [data-role='claude.plus.trigger']:is(:hover, :focus-visible) { background: var(--raise); }
+	& > .sf-col:has([data-role='claude.plus.chips']) { margin-bottom: 36px; }
+
+	& [data-role='claude.plus.chips'] {
+		position: absolute;
+		top: calc(100% + 20px + var(--claude-effort-drop, 0px));
+		max-width: 100%;
+		overflow-x: auto;
+		pointer-events: auto;
+	}
+
+	& [data-role='claude.plus.chip'] {
+		height: 26px;
+		flex-shrink: 0;
+		max-width: 220px;
+		border: 1px solid var(--claude-divider);
+		background: var(--card);
+		border-radius: 999px;
+	}
+}
+
+@keyframes claude-chip {
+	from { scale: .8; opacity: 0; filter: blur(2px); }
+}
+
+:is([data-role='claude.plus.chip'], [data-role='omp.queue.item'], [data-role='claude.held.item']) {
+	animation: claude-chip var(--claude-motion-base) cubic-bezier(0, 0, .2, 1) var(--claude-still, 50ms) backwards;
+	&:nth-child(2) { animation-delay: var(--claude-still, 80ms); }
+	&:nth-child(3) { animation-delay: var(--claude-still, 110ms); }
+	&:nth-child(n+4) { animation-delay: var(--claude-still, 140ms); }
+}
+
+@keyframes claude-shine {
+	0%, 15% { background-position: 100% 0; }
+	85%, 100% { background-position: 0 0; }
+}
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] [data-chat-part='working'] .sf-text:first-of-type {
+	background: linear-gradient(110deg, var(--t3) 38%, var(--t1) 50%, var(--t3) 62%);
+	background-clip: text;
+	background-size: 300% 100%;
+	color: transparent;
+	animation: claude-shine 3s linear infinite;
+	animation-play-state: var(--claude-pause, running);
+}
+
+.sf-dock:has([data-role='claude.plan']) [data-role='omp.hud.todo'] { display: none; }
+
+.sf-dock.sf-chat-reader[data-surface='omp.session'] :is([data-role='claude.plan'], [data-role='claude.recap'], [data-role='claude.held']) {
+	width: 100%;
+	&[data-role='claude.held'] { width: min(calc(100% - var(--claude-gutter) * 2), var(--rd-composer)); }
+	margin: 0 auto 6px;
+	padding: 7px 10px;
+	border-radius: 12px;
+	border: 1px solid var(--claude-divider);
+	background: var(--card);
+	font: 13px/18px var(--sans);
+	animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
+
+	& .sf-button { color: var(--t2); border-radius: 7px; }
+	& .sf-button:is(:hover, :focus-visible) { color: var(--t1); background: var(--raise); }
+}
+
+[data-role='claude.plan.current'], [data-role='claude.recap.stats'] {
+	min-width: 0;
+	color: var(--t3);
+	-stencil-text-effect: var(--claude-effect, morph);
+}
+
+[data-role='claude.held.list'] { max-height: 132px; overflow-y: auto; }
+[data-role='claude.held.item'].sf-swiping { background: var(--raise); border-radius: 6px; }
+[data-role='claude.held.item'] > .sf-text { min-width: 0; }
+[data-role='claude.plan.steps'] {
+	padding: 6px 8px;
+	animation: claude-disclose var(--claude-motion-base) var(--claude-motion-out) backwards;
+}
+[data-role='claude.plan.step'][title^='Completed:'] {
+	color: var(--ok);
+	animation: claude-disclose var(--claude-still, 180ms) ease-out backwards;
+}
+[data-role='claude.recap.title'] { font-weight: 600; }
+[data-role='claude.recap.followup'] { margin-inline-start: auto; }
+
+@keyframes claude-reply-flash {
+	from { background-color: var(--raise); }
+	to { background-color: transparent; }
+}
+
+[data-role='claude.rail'], [data-role='claude.chapters.preview'] {
+	padding: 12px;
+	background: var(--panel);
+	font: 13px/19px var(--sans);
+	animation: claude-fade-in var(--claude-still, 180ms) ease-out var(--claude-still, 120ms) backwards;
+
+	& .sf-section {
+		border: 1px solid var(--claude-divider);
+		padding: 10px 12px;
+		border-radius: 12px;
+		background: var(--card);
+	}
+	& .sf-section-head { color: var(--t1); font-weight: 600; }
+	& .sf-section-body { padding: 6px 0 0; }
+	& .sf-section:not(.collapsed) > .sf-section-body {
+		animation: claude-reveal var(--claude-motion-base) var(--claude-motion-out) backwards;
+	}
+	& .sf-button {
+		max-width: 100%;
+		font: 13px/18px var(--sans);
+		color: var(--t2);
+		justify-content: flex-start;
+		border-radius: 7px;
+	}
+	& .sf-button:is(:hover, :focus-visible) { background: var(--raise); color: var(--t1); }
+	& .sf-meter { -stencil-text-effect: var(--claude-effect, numeric); }
+	& .sf-text { min-width: 0; }
+}
+[data-role='claude.rail.heading'] > .sf-text { font: 600 15px/22px var(--sans); }
+[data-role='claude.rail.heading'] > .sf-button { font-size: 18px; }
+[data-role='claude.rail.changed'] {
+	border-radius: 4px;
+	animation: claude-reply-flash var(--claude-still, 1.6s) ease-out;
+}
+[data-role='claude.rail.toolbar'], [data-role='claude.chapters.toolbar'] { flex-wrap: wrap; }
+[data-role='claude.chapters.heading'] { font: 600 18px/24px var(--sans); }
+[data-role='claude.chapters.body'] {
+	padding: 12px;
+	border-radius: 10px;
+	font: 15px/23px var(--sans);
+	animation: claude-reply-flash var(--claude-still, 1.2s) ease-out;
+}
 
 /* Without the extension (or while viewing a subagent), keep the combined picker. */
 [data-role='omp.composer.bar'] > [data-role='omp.composer.model'] > .sf-icon {

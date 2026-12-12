@@ -1,3 +1,5 @@
+require("./rail")
+
 local form_pane
 local scheme = "claude-project-form:"
 
@@ -93,6 +95,19 @@ tern.chrome.widget("new", {
 		}
 	end,
 })
+
+for _, item in {
+	{ id = "sessions", name = "Switch project or chat", icon = "funnel" },
+	{ id = "session-rail", name = "Show/hide session rail", icon = "dock-right" },
+} do
+	tern.chrome.widget(item.id, {
+		name = item.name,
+		icon = item.icon,
+		render = function()
+			return { text = item.name, title = item.name, command = "plugin.claude-projects." .. item.id }
+		end,
+	})
+end
 
 tern.chrome.widget("widget-bar", {
 	name = "Widget bar",
