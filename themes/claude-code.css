@@ -366,15 +366,6 @@ html.ft-over .tn-stage > .tn-find.on {
 	from { opacity: .25; translate: calc(8px - var(--vt-w)) 0; }
 }
 
-/* Alternating names restart the same transition on consecutive switches. */
-@keyframes claude-project-in-a {
-	from { opacity: 0; translate: var(--claude-project-slide, 12px) 0; }
-}
-
-@keyframes claude-project-in-b {
-	from { opacity: 0; translate: var(--claude-project-slide, 12px) 0; }
-}
-
 /* The rail contains Tern sessions; their existing tab rows are the chats. */
 html.tabs-v #sidebar {
 	background: var(--page);
@@ -388,8 +379,11 @@ html.tabs-v #sidebar .nav-group.g-sp-cur > .nav-head {
 
 html.tabs-v #sidebar .nav-row {
 	border-radius: var(--r-ctl);
-	transition: background-color var(--claude-motion-snap) var(--claude-motion-out),
-		color var(--claude-motion-snap) var(--claude-motion-out);
+	transition: none;
+}
+
+html.tabs-v #sidebar .nav-row:not(.on):hover {
+	background: light-dark(#efefef, #303030);
 }
 
 html.tabs-v #sidebar .nav-row.on {
@@ -417,24 +411,17 @@ html.lay-rail.tabs-v:not(.tn-phone) {
 			top var(--claude-rail-duration) var(--claude-rail-ease);
 	}
 
+	/* Tern rebuilds these lists on tab selection. Transition the fold state
+	   without replaying an entrance animation on every new list. */
 	& #sidebar .nav-items {
 		transition-duration: var(--claude-motion-group);
 		transition-timing-function: var(--claude-rail-ease);
-	}
-
-	& #sidebar .nav-group:not(.collapsed) > .nav-items {
-		animation: claude-fade-in var(--claude-motion-group) ease-out backwards;
 	}
 
 	& #sidebar .nav-head :is(.chev, .act) {
 		transition: transform var(--claude-motion-base) var(--claude-rail-ease),
 			opacity var(--claude-motion-snap) var(--claude-motion-out),
 			background-color var(--claude-motion-snap) var(--claude-motion-out);
-	}
-
-	/* Tern retains hidden panes, so animate their shared stage, not the panes. */
-	& #panel > .tn-stage {
-		animation: var(--claude-project-frame, none) var(--claude-motion-base) ease-out backwards;
 	}
 }
 
@@ -772,14 +759,11 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 	padding-inline: var(--claude-gutter);
 }
 
-/* The body is the bubble; scaling its full-width row displaces the timestamp. */
-.sf-main.sf-chat-reader[data-surface='omp.session'] [data-role='omp.user'] > .sf-card-body {
+/* Only a prompt at the live end can spring in. Restored blocks and completed
+   exchanges must paint at full size and opacity on the first frame. */
+.sf-main.sf-chat-reader[data-surface='omp.session'] > [data-role='omp.user']:last-child:not(.sf-back) > .sf-card-body {
 	transform-origin: right center;
 	animation: claude-prompt-in var(--claude-motion-slow) var(--claude-motion-spring) backwards;
-}
-
-.sf-main.sf-chat-reader[data-surface='omp.session'] [data-chat-part='reply'] {
-	animation: claude-fade-in var(--claude-motion-snap) ease-out backwards;
 }
 
 /* Claude keeps the latest reply's Copy visible and reveals older actions on hover. */
