@@ -400,8 +400,10 @@ html.tabs-v #sidebar .nav-row.on {
 html.lay-rail.tabs-v:not(.tn-phone) {
 	--vt-w: 284px;
 	--claude-projects-top: 117px;
-	--claude-project-add-size: 28px;
-	--claude-project-add-x: calc(var(--vt-w) - var(--claude-project-add-size) - 8px);
+	--claude-project-size: 28px;
+	--claude-project-add-x: calc(var(--vt-w) - var(--claude-project-size) - 8px);
+	--claude-project-rail-x: calc(var(--claude-project-add-x) - 30px);
+	--claude-project-filter-x: calc(var(--claude-project-rail-x) - 30px);
 	--claude-rail-duration: var(--claude-still, 180ms);
 	--claude-rail-ease: cubic-bezier(.32, .72, 0, 1);
 
@@ -473,7 +475,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #sidebar nav.tn-vt {
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab {
 	position: fixed;
 	top: var(--claude-projects-top);
-	height: 28px;
+	height: var(--claude-project-size);
 	border-radius: var(--r-ctl);
 	background: transparent;
 	color: var(--t3);
@@ -510,8 +512,17 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab:is(:hove
 	color: var(--t1);
 }
 
-/* Tern clips widget paint at the footer even when its hit target moves.
-   Paint the rail icon locally; the native widget still owns the action and label. */
+/* Tern gradients need an explicit color stop, not currentColor. */
+#sidebar::before, #sidebar .tn-vt-ghosts::before, #sidebar .tn-vt-ghosts::after,
+[data-role='claude.plus.trigger'] {
+	--claude-stroke: linear-gradient(var(--claude-icon-ink, var(--t3)), var(--claude-icon-ink, var(--t3)));
+	--claude-plus-icon:
+		var(--claude-stroke) center / 12px 1.5px no-repeat,
+		var(--claude-stroke) center / 1.5px 12px no-repeat;
+}
+
+/* Tern clips the widgets' paint at the footer. The real buttons own focus,
+   labels and clicks; the sidebar paints the same boxes without font baselines. */
 html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar {
 	z-index: 10;
 }
@@ -520,35 +531,61 @@ html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editi
 	z-index: 20;
 }
 
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing) .wg[data-widget='claude-projects/new'] {
-	position: fixed;
-	top: var(--claude-projects-top);
-	left: var(--claude-project-add-x);
-	width: var(--claude-project-add-size);
-	height: var(--claude-project-add-size);
-	padding: 0;
-	opacity: 0;
-}
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	& #widgetbar:not(.editing) .wg:is([data-widget='claude-projects/new'],
+		[data-widget='claude-projects/sessions'], [data-widget='claude-projects/session-rail']) {
+		position: fixed;
+		inset: var(--claude-projects-top) auto auto var(--claude-project-add-x);
+		width: var(--claude-project-size);
+		height: var(--claude-project-size);
+		padding: 0;
+		opacity: 0;
+		pointer-events: auto;
 
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before {
-	content: "+";
-	position: absolute;
-	top: var(--claude-projects-top);
-	left: var(--claude-project-add-x);
-	width: var(--claude-project-add-size);
-	height: var(--claude-project-add-size);
-	border-radius: var(--r-ctl);
-	color: var(--t3);
-	font: 400 20px/28px var(--sans);
-	text-align: center;
-	pointer-events: none;
-	transition: background-color var(--claude-motion-fast) ease-out, color var(--claude-motion-fast) ease-out;
-}
+		&[data-widget='claude-projects/sessions'] { left: var(--claude-project-filter-x); }
+		&[data-widget='claude-projects/session-rail'] { left: var(--claude-project-rail-x); }
+	}
 
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before {
-	color: var(--t1);
-	background: var(--raise);
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+		content: "";
+		position: absolute;
+		top: var(--claude-projects-top);
+		left: var(--claude-project-add-x);
+		width: var(--claude-project-size);
+		height: var(--claude-project-size);
+		border-radius: var(--r-ctl);
+		background: var(--claude-plus-icon);
+		pointer-events: none;
+		transition: background-color var(--claude-motion-fast) ease-out;
+	}
+
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before {
+		left: var(--claude-project-filter-x);
+		background:
+			var(--claude-stroke) center calc(50% - 4px) / 12px 1.5px no-repeat,
+			var(--claude-stroke) center / 12px 1.5px no-repeat,
+			var(--claude-stroke) center calc(50% + 4px) / 12px 1.5px no-repeat;
+	}
+
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+		left: var(--claude-project-rail-x);
+		background:
+			var(--claude-stroke) center 8px / 14px 1.5px no-repeat,
+			var(--claude-stroke) center calc(100% - 8px) / 14px 1.5px no-repeat,
+			var(--claude-stroke) 7px center / 1.5px 12px no-repeat,
+			var(--claude-stroke) 15px center / 1.5px 12px no-repeat,
+			var(--claude-stroke) calc(100% - 7px) center / 1.5px 12px no-repeat;
+	}
+
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::before,
+	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::after {
+		--claude-icon-ink: var(--t1);
+		background-color: var(--raise);
+	}
 }
 
 /* Extend the toolbar's paint bounds upward around the relocated New button
@@ -585,6 +622,13 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar :is(.tb-files, .tn-ib-ba
 	left: calc(var(--vt-w) - var(--claude-footer-offset, 40px));
 	width: 32px;
 	height: 30px;
+
+	/* Match the toggle, then balance the artwork's asymmetric padding
+	   in the native 24-unit icons, without moving the buttons or badge. */
+	& > .ico { width: 16px; height: 16px; }
+	&.tb-files > .ico { translate: calc(100% / 24) 0; }
+	&.tb-set > .ico { translate: 0 calc(100% / 24); }
+	&.tn-ib-badge > .ico { translate: 0 calc(-100% / 48); }
 }
 
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-files {
@@ -691,49 +735,6 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 
 		& .wg-v { display: none; }
 		& :is(.wg-ico, .wg-ico > .ico) { width: 16px; height: 16px; }
-	}
-}
-
-/* Keep a single row of real widget actions beside Projects. */
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing)
-	.wg:is([data-widget='claude-projects/sessions'], [data-widget='claude-projects/session-rail']) {
-	position: fixed;
-	inset: var(--claude-projects-top) auto auto calc(var(--claude-project-add-x) - 60px);
-	width: 28px;
-	height: 28px;
-	padding: 0;
-	opacity: 0;
-	pointer-events: auto;
-	&[data-widget='claude-projects/session-rail'] { left: calc(var(--claude-project-add-x) - 30px); }
-}
-
-/* Fixed widget hitboxes work above the footer, but the footer clips their
-   pixels. Draw the filter and split glyphs next to the native project label. */
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
-		content: "≡";
-		font: 400 20px/28px var(--sans);
-		text-align: center;
-		position: absolute;
-		top: var(--claude-projects-top);
-		left: calc(var(--claude-project-add-x) - 60px);
-		width: 28px;
-		height: 28px;
-		border-radius: var(--r-ctl);
-		color: var(--t3);
-		pointer-events: none;
-		transition: color var(--claude-motion-fast) ease-out, background-color var(--claude-motion-fast) ease-out;
-	}
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
-		left: calc(var(--claude-project-add-x) - 30px);
-		content: "◫";
-		font-size: 17px;
-	}
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::after {
-		background-color: var(--raise);
-		color: var(--t1);
 	}
 }
 
@@ -1508,15 +1509,15 @@ html:has(#panel .tn-pane.edge-r [data-role='claude.rail']) #banners.tn-bn-stack 
 		width: 28px;
 		height: 28px;
 		padding: 0;
-		color: var(--t1);
-		font: 400 21px/1 var(--sans);
+		--claude-icon-ink: var(--t1);
 		border-radius: var(--r-ctl);
-		background: transparent;
+		background: var(--claude-plus-icon);
 		pointer-events: auto;
 		transition: background-color var(--claude-motion-fast) ease-out;
 	}
 
-	& [data-role='claude.plus.trigger']:is(:hover, :focus-visible) { background: var(--raise); }
+	& [data-role='claude.plus.trigger'] .sf-btn-label { opacity: 0; }
+	& [data-role='claude.plus.trigger']:is(:hover, :focus-visible) { background-color: var(--raise); }
 	& > .sf-col:has([data-role='claude.plus.chips']) { margin-bottom: 36px; }
 
 	& [data-role='claude.plus.chips'] {
