@@ -48,11 +48,11 @@ Next to **Projects**, the filter opens **Switch project or chat…**. Pin a proj
 
 ## In motion
 
-Your prompt springs into place, replies fade in, and project groups unfold in the sidebar.
+New prompts spring into place. Switching chats or projects shows the conversation immediately, without sliding the workspace or fading in old replies.
 
 **Switch projects**
 
-![Tern slides between Notebook and Studio, each with its own draft](assets/project-switch.gif)
+![Switching between Notebook and Studio in Tern keeps each conversation and its draft in place](assets/project-switch.gif)
 
 **Adjust Effort**
 
