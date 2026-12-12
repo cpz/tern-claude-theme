@@ -1085,19 +1085,30 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 	color: var(--t1);
 }
 
-/* Claude Desktop caps the model menu at 26rem. Keep Tern's vertical
-   placement, search, provider rail, and native selection inside that shell. */
 .sf-layer.sf-chat-reader[data-surface='omp.session'] .sf-picker.at-composer:not([data-role='claude.effort.popover']):has(.pk-scopes) {
-	--claude-model-span: min(calc(100% - 2 * var(--claude-gutter)), var(--rd-composer));
-	--claude-model-width: min(416px, var(--claude-model-span));
-
-	& .pk-sheet {
-		/* The native sheet's containing origin already includes the composer inset. */
-		left: max(0px, calc((100% + var(--claude-model-span)) / 2 - var(--claude-model-width) - 36px)) !important;
+	/* Tern positions Frontier and the sheet as a pair. Only move and
+	   compact the sheet when there is no visible side card. */
+	&:is(:not(.pv-aside), .aside-off) .pk-sheet {
+		/* The native origin already includes the centered composer's left inset. */
+		--claude-model-span: min(calc(100% - 48px), var(--rd-composer));
+		--claude-model-width: min(416px, var(--claude-model-span));
+		left: max(0px, calc(var(--claude-model-span) - var(--claude-model-width) - 48px)) !important;
 		width: var(--claude-model-width) !important;
+	}
+
+	& .pk-sheet, &.pv-aside > .pk-pv {
 		border: 1px solid var(--claude-divider);
 		border-radius: 12px;
 		box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+	}
+
+	&.pv-aside > .pk-pv {
+		background: var(--pop-bg);
+		backdrop-filter: none;
+		-stencil-rim: none;
+	}
+
+	& .pk-sheet {
 		transform-origin: bottom right;
 		animation: claude-model-in var(--claude-motion-snap) var(--claude-motion-out) backwards;
 	}
