@@ -49,7 +49,7 @@
 	animation: claude-reveal var(--claude-motion-sheet) var(--claude-motion-out) var(--claude-motion-snap) backwards;
 }
 
-.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] > .sf-col:has(> [data-role='claude.effort']) {
+.sf-dock.sf-chat-reader.sf-fresh[data-surface='omp.session'] > .sf-col:has(> :is([data-role='claude.effort'], [data-role='claude.plus'])) {
 	transform: translateY(var(--claude-home-drop));
 }
 

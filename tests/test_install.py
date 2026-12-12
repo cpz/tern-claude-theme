@@ -45,10 +45,11 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((settings["layout"], settings["tabs"], settings["surface_chat"]), ("Rail", "Vertical", "Reader"))
         for name in ("claude-code.css", "claude-code-dark.css", "claude-chat.css", "claude-chat-dark.css"):
             self.assertEqual((config / "themes" / name).read_bytes(), (ROOT / "themes" / name).read_bytes())
-        for name in ("plugin.toml", "host.luau", "window.luau"):
+        for name in ("plugin.toml", "host.luau", "window.luau", "rail.luau", "chat.luau", "sessions.luau", "chapters.luau"):
             self.assertEqual((config / "plugins/claude-projects" / name).read_bytes(), (ROOT / "tern-projects" / name).read_bytes())
-        extension = self.home / ".omp/agent/extensions/tern-claude-effort.ts"
-        self.assertEqual(extension.read_bytes(), (ROOT / "claude-effort.ts").read_bytes())
+        for name in ("effort", "session", "plan", "plus", "queue"):
+            extension = self.home / f".omp/agent/extensions/tern-claude-{name}.ts"
+            self.assertEqual(extension.read_bytes(), (ROOT / f"claude-{name}.ts").read_bytes())
 
     def test_overrides_preserve_settings_and_do_not_duplicate_widgets_on_upgrade(self):
         config = self.sandbox / "Tern work é"
@@ -71,10 +72,30 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(settings["theme_dark"], "claude-code-dark")
         self.assertEqual(settings["theme"], original["theme"])
         self.assertEqual(settings["keybinds"], original["keybinds"])
-        self.assertEqual(settings["widgets"], [{"id": "claude-projects/widget-bar"}, native, add_project])
+        self.assertEqual(settings["widgets"], [
+            {"id": "claude-projects/widget-bar"}, {"id": "claude-projects/sessions"},
+            {"id": "claude-projects/session-rail"}, native, add_project,
+        ])
         self.assertTrue((agent / "extensions/tern-claude-effort.ts").is_file())
         self.assertFalse(wrong_config.exists())
         self.assertFalse(wrong_agent.exists())
+
+    def test_changing_workspace_keeps_transcript_view_including_omitted_defaults(self):
+        config = self.sandbox / "Tern"
+        self.env["TERN_CONFIG_DIR"] = str(config)
+        self.run_installer()
+        path = config / "settings.json"
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        settings.pop("surface_fold_thinking")
+        self.assertEqual(settings["unfocused_dim"], 0)
+        settings["unfocused_dim"] = 12
+        settings["surface_fold_work"] = False
+        path.write_text(json.dumps(settings), encoding="utf-8")
+        self.run_installer("--workspace", "Chat")
+        changed = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(changed["surface_fold_work"])
+        self.assertEqual(changed["unfocused_dim"], 12)
+        self.assertNotIn("surface_fold_thinking", changed)
 
     def test_environment_overrides(self):
         config = self.sandbox / "Tern env"

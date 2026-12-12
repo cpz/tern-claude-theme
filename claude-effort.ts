@@ -23,6 +23,12 @@ const extension: ExtensionFactory = pi => {
 			const model = signal(ctx.model);
 			const current = signal("off");
 			const open = signal(false);
+			const preview = signal<string | undefined>(undefined);
+			const displayed = computed(() => preview() ?? current());
+			function close() {
+				preview.set(undefined);
+				open.set(false);
+			}
 			const levels = computed(() => {
 				const value = model();
 				return value?.reasoning ? ["off", "auto", ...getSupportedEfforts(value)] : [];
@@ -34,7 +40,7 @@ const extension: ExtensionFactory = pi => {
 
 			function refresh() {
 				if (model.peek() !== ctx.model) {
-					open.set(false);
+					close();
 					model.set(ctx.model);
 				}
 				const tip = manager.getLeafId();
@@ -55,6 +61,7 @@ const extension: ExtensionFactory = pi => {
 				if (level === undefined || model.peek() !== ctx.model || !levels().includes(level)) return;
 				// The runtime also accepts the configured selector "auto".
 				pi.setThinkingLevel(level as Parameters<typeof pi.setThinkingLevel>[0]);
+				preview.set(undefined);
 				refresh();
 			}
 
@@ -64,10 +71,10 @@ const extension: ExtensionFactory = pi => {
 				hidden: () => levels().length === 0,
 				actions: () => open() ? { outside: "effort.dismiss" } : undefined,
 				onAction: (action: string) => {
-					if (action === "effort.dismiss") open.set(false);
+					if (action === "effort.dismiss" || (action === "effort.toggle" && open.peek())) close();
 					else if (action === "effort.toggle") {
 						refresh();
-						open.set(!open.peek());
+						open.set(true);
 					}
 				},
 				children: [
@@ -80,7 +87,7 @@ const extension: ExtensionFactory = pi => {
 					}, "trigger"),
 					() => open() ? jsx("picker", {
 						role: "claude.effort.popover",
-						title: () => `Effort · ${labels[current()] ?? current()}`,
+						title: () => `Effort · ${labels[displayed()] ?? displayed()}`,
 						size: "md",
 						density: "snug",
 						anchor: "composer",
@@ -90,12 +97,12 @@ const extension: ExtensionFactory = pi => {
 						confirm: null,
 						level: () => ({
 							label: "Effort",
-							value: current(),
+							value: displayed(),
 							steps: items(),
 						}),
 						onAction: (action: string, event: { value?: string }) => {
 							if (action === "level") pick(event.value);
-							else if (action === "close" || action === "cancel") open.set(false);
+							else if (action === "close" || action === "cancel") close();
 						},
 					}, "popover") : undefined,
 				],
@@ -106,12 +113,14 @@ const extension: ExtensionFactory = pi => {
 				const [event] = decodeInput(raw);
 				if (event?.type !== "key") return;
 				const { id } = event.key;
-				if (id === "escape" || id === "enter") open.set(false);
-				else if (id === "up" || id === "down" || id === "left" || id === "right") {
+				if (id === "escape" || id === "enter") {
+					if (id === "enter") pick(preview.peek());
+					close();
+				} else if (id === "up" || id === "down" || id === "left" || id === "right") {
 					const choices = levels();
-					const index = choices.indexOf(current.peek());
+					const index = choices.indexOf(displayed());
 					const delta = id === "up" || id === "left" ? -1 : 1;
-					pick(choices[Math.max(0, Math.min(choices.length - 1, index + delta))]);
+					preview.set(choices[Math.max(0, Math.min(choices.length - 1, index + delta))]);
 				} else return;
 				return { consume: true };
 			});

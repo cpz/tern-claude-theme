@@ -11,7 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 THEMES = ("claude-code", "claude-code-dark", "claude-chat", "claude-chat-dark")
-WIDGETS = ("claude-projects/new", "claude-projects/widget-bar")
+WIDGETS = ("claude-projects/new", "claude-projects/widget-bar", "claude-projects/sessions", "claude-projects/session-rail")
+MODULES = ("host.luau", "window.luau", "rail.luau", "chat.luau", "sessions.luau", "chapters.luau", "plugin.toml")
+EXTENSIONS = ("effort", "session", "plan", "plus", "queue")
 
 
 def tern_config_dir():
@@ -72,9 +74,12 @@ def install(config, agent, workspace):
         "layout": "Rail",
         "tabs": "Vertical",
         "surface_chat": "Reader",
-        "surface_fold_work": True,
-        "surface_fold_thinking": True,
+        "unfocused_dim": settings.get("unfocused_dim", 0),
     }
+    # Tern omits preferences at their defaults; reapplying these on every
+    # upgrade would reset the user's Transcript view (including Thinking).
+    if settings.get("theme_light") not in THEMES:
+        preset.update(surface_fold_work=True, surface_fold_thinking=True)
     installed = {entry.get("id") for entry in widgets if isinstance(entry, dict) and isinstance(entry.get("id"), str)}
     missing = [{"id": widget} for widget in WIDGETS if widget not in installed]
     if missing:
@@ -83,10 +88,11 @@ def install(config, agent, workspace):
     settings.update(preset)
 
     copy_files(ROOT / "themes", config / "themes", (f"{name}.css" for name in THEMES))
-    copy_files(ROOT / "tern-projects", config / "plugins/claude-projects", ("host.luau", "window.luau", "plugin.toml"))
+    copy_files(ROOT / "tern-projects", config / "plugins/claude-projects", MODULES)
     extensions = agent / "extensions"
     extensions.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "claude-effort.ts", extensions / "tern-claude-effort.ts")
+    for name in EXTENSIONS:
+        shutil.copyfile(ROOT / f"claude-{name}.ts", extensions / f"tern-claude-{name}.ts")
 
     if changed:
         settings_file.parent.mkdir(parents=True, exist_ok=True)
@@ -116,7 +122,7 @@ def main():
     except (OSError, ValueError) as error:
         parser.exit(1, f"Installation failed: {error}\n")
     print(f"Installed Claude {args.workspace} in {config}")
-    print(f"Installed Effort in {agent / 'extensions'}")
+    print(f"Installed omp workspace extensions in {agent / 'extensions'}")
     print("Restart Tern or run Reload settings, then open a new omp session.")
 
 

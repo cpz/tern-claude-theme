@@ -1,8 +1,8 @@
 schema = 1
 id = "claude-projects"
 name = "Claude Projects"
-version = "1.3.0"
-description = "Create named Tern sessions in a chosen folder."
+version = "2.0.0"
+description = "Projects, session details, transcript views and chapter bookmarks for Tern and omp."
 window = "window.luau"
 host = "host.luau"
 

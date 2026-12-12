@@ -16,7 +16,7 @@ python3 install.py --workspace Chat
 
 **Windows:** Use `py -3 install.py --workspace Chat` for the last line.
 
-In Tern's command palette, run **Reload settings**, or restart Tern. Then start a new omp session to load the Effort extension.
+In Tern's command palette, run **Reload settings**, or restart Tern. Then open a **new omp session** to load the composer and session extensions.
 
 **Prefer Code?** Use `--workspace Code`. **Updating?** Run `git pull --ff-only` in the same folder and repeat the install command.
 
@@ -34,6 +34,17 @@ In Tern's command palette, run **Reload settings**, or restart Tern. Then start 
 - [**Inline commands**](assets/inline-commands.png): Type `/` in the composer to search omp’s commands without opening Tern’s command palette.
 - [**Message actions**](assets/message-actions.gif): Copy stays visible on the latest reply. Hover over earlier messages to reveal their actions.
 - [**Find in scrollback**](assets/terminal-find.png): Search terminal output with `Enter` and `Shift+Enter` to step through matches. On narrow windows the controls wrap below the query.
+
+## Your workspace
+
+Next to **Projects**, the filter opens **Switch project or chat…**. Pin a project, mark a chat unread or find agents waiting for you. The side-panel button opens **Session** beside the current pane without moving your cursor. Both commands also work from the command palette.
+
+- **Session** shows the checkout, context usage, Git changes, recent files written by omp, background tasks, local browser previews and MCP connectors when available. Choose **Cards** to customize it. **Check PR and CI** queries GitHub only on click and requires a signed-in `gh`. **Minimize or restore pane** floats a split as a live preview.
+- **Plan** expands real omp todo steps. A turn with work shows a recap and an optional follow-up draft. No extra model call.
+- **+** stages file references or text for your next ordinary prompt and offers skills, templates and `/btw`. **Ask in side chat** can quote selected chat text in an empty composer. You review and send it.
+- **Queue a message…** or `/hold` keeps text drafts in memory for this session. Swipe a draft up or down one place, or use the arrows. Edit, remove or **Send now**. They never send automatically. Existing omp messages retain their native steering, follow-up and Edit behavior.
+- **Transcript view…** switches all Tern chats between Normal, Thinking and Verbose. `Ctrl+Alt+O` cycles the views without taking over `Ctrl+O` in the terminal. **Toggle reduced motion** quiets theme animations. Effort’s arrow keys preview a level; Enter applies it and Escape discards the preview.
+- **Pin chapter…** saves selected text or a recent message. **Session chapters…** opens a searchable outline with read-only previews, rename, copy and removal. Previews never change your chat branch. Pins store up to 16 KiB of plain text each in Tern’s local plugin data; don’t pin secrets.
 
 ## In motion
 
@@ -54,7 +65,7 @@ Your prompt springs into place, replies fade in, and project groups unfold in th
 <details>
 <summary>Install details</summary>
 
-The installer selects both palettes, Rail, side tabs and Reader, and enables work and reasoning folds. It preserves unrelated settings and the system/light/dark appearance preference.
+The installer selects both palettes, Rail, side tabs and Reader, and enables work and reasoning folds on first install. It turns off dimming for unfocused panes unless you already set a value. Updates preserve your transcript mode, unrelated settings and the system/light/dark appearance preference.
 
 | Platform | Default Tern configuration directory |
 | --- | --- |
