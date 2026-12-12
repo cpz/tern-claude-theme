@@ -513,7 +513,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab:is(:hove
 }
 
 /* Tern gradients need an explicit color stop, not currentColor. */
-#sidebar::before, #sidebar .tn-vt-ghosts::before, #sidebar .tn-vt-ghosts::after,
+#tabbar::before, #tabbar .tb-in::before, #tabbar .tb-in::after,
 [data-role='claude.plus.trigger'] {
 	--claude-stroke: linear-gradient(var(--claude-icon-ink, var(--t3)), var(--claude-icon-ink, var(--t3)));
 	--claude-plus-icon:
@@ -521,17 +521,17 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tn-session-tab:is(:hove
 		var(--claude-stroke) center / 1.5px 12px no-repeat;
 }
 
-/* Tern clips the widgets' paint at the footer. The real buttons own focus,
-   labels and clicks; the sidebar paints the same boxes without font baselines. */
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar {
-	z-index: 10;
-}
-
-html.lay-rail.tabs-v.tn-widgets:not(.tabs-auto, .tn-phone) #widgetbar:not(.editing):has(.wg[data-widget='claude-projects/new']) {
-	z-index: 20;
-}
-
+/* Tern clips widget paint at the footer. Paint on its adjacent tab bar so
+   hover and focus don't search the transcript or any retained tabs. */
 html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	& #sidebar:has(~ #widgetbar:not(.editing) .wg:is([data-widget='claude-projects/new'], [data-widget='claude-projects/widget-bar'])) {
+		z-index: 10;
+	}
+
+	& #widgetbar:not(.editing):has(.wg:is([data-widget='claude-projects/new'], [data-widget='claude-projects/widget-bar'])) {
+		z-index: 20;
+	}
+
 	& #widgetbar:not(.editing) .wg:is([data-widget='claude-projects/new'],
 		[data-widget='claude-projects/sessions'], [data-widget='claude-projects/session-rail']) {
 		position: fixed;
@@ -546,11 +546,11 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 		&[data-widget='claude-projects/session-rail'] { left: var(--claude-project-rail-x); }
 	}
 
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']) #sidebar::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/new'])::before,
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) .tb-in::before,
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) .tb-in::after {
 		content: "";
-		position: absolute;
+		position: fixed;
 		top: var(--claude-projects-top);
 		left: var(--claude-project-add-x);
 		width: var(--claude-project-size);
@@ -561,7 +561,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 		transition: background-color var(--claude-motion-fast) ease-out;
 	}
 
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) #sidebar .tn-vt-ghosts::before {
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']) .tb-in::before {
 		left: var(--claude-project-filter-x);
 		background:
 			var(--claude-stroke) center calc(50% - 4px) / 12px 1.5px no-repeat,
@@ -569,7 +569,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 			var(--claude-stroke) center calc(50% + 4px) / 12px 1.5px no-repeat;
 	}
 
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) #sidebar .tn-vt-ghosts::after {
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']) .tb-in::after {
 		left: var(--claude-project-rail-x);
 		background:
 			var(--claude-stroke) center 8px / 14px 1.5px no-repeat,
@@ -579,10 +579,10 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
 			var(--claude-stroke) calc(100% - 7px) center / 1.5px 12px no-repeat;
 	}
 
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(#tabbar .tn-session-tab:hover) #sidebar::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible)) #sidebar::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::before,
-	&:has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']:is(:hover, :focus-visible)) #sidebar .tn-vt-ghosts::after {
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/new']):has(.tn-session-tab:hover)::before,
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/new']:is(:hover, :focus-visible))::before,
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/sessions']:is(:hover, :focus-visible)) .tb-in::before,
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/session-rail']:is(:hover, :focus-visible)) .tb-in::after {
 		--claude-icon-ink: var(--t1);
 		background-color: var(--raise);
 	}
@@ -606,7 +606,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar .tb-add {
 	padding: 0 10px;
 }
 
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(.sf-main.sf-fresh[data-surface='omp.session']) #tabbar .tb-add {
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #panel:has(> .tn-stage > .tn-pane:not(.off) > .tn-body > .tv > .tv-dock > .sf-dock.sf-fresh[data-surface='omp.session']) ~ #tabbar .tb-add {
 	background: light-dark(#e9e9e9, #404040);
 }
 
@@ -665,15 +665,17 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) #tabbar
 
 /* The native bar keeps its widget nodes when hidden. Give only the toggle
    its own paint and hit bounds so it can also restore the bar. */
-html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg[data-widget='claude-projects/widget-bar']) {
-	--claude-footer-extra: 34px;
-	--claude-widget-x: calc(var(--vt-w) - 74px);
+html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone) {
+	& #tabbar:has(+ #widgetbar:not(.editing) .wg[data-widget='claude-projects/widget-bar']) {
+		--claude-footer-extra: 34px;
+	}
 
-	& #sidebar { z-index: 10; }
-	& #widgetbar:not(.editing) { z-index: 20; }
-	& #widgetbar:not(.editing) :is(.wg-row, .wg[data-widget='claude-projects/widget-bar']) { overflow: visible; }
+	& #widgetbar:not(.editing):has(.wg[data-widget='claude-projects/widget-bar']) {
+		--claude-widget-x: calc(var(--vt-w) - 74px);
+		& :is(.wg-row, .wg[data-widget='claude-projects/widget-bar']) { overflow: visible; }
+	}
 
-	&.tn-widgets #widgetbar:not(.editing) {
+	&.tn-widgets #widgetbar:not(.editing):has(.wg[data-widget='claude-projects/widget-bar']) {
 		margin-inline-start: calc(0px - var(--vt-w));
 		height: 44px;
 		background: transparent;
@@ -690,7 +692,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 		& > .wg-row > .wg { pointer-events: auto; }
 	}
 
-	&:not(.tn-widgets) #widgetbar:not(.editing) {
+	&:not(.tn-widgets) #widgetbar:not(.editing):has(.wg[data-widget='claude-projects/widget-bar']) {
 		display: block;
 		position: fixed;
 		inset: auto auto 7px var(--claude-widget-x);
@@ -739,7 +741,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 }
 
 /* A lone chat uses the window chrome; keep pane controls in actual splits. */
-.tn-pane.lone:not(.pip, .glimpse):has(> .tn-body .sf-main.sf-chat-reader[data-surface='omp.session']) > :is(.tn-head, .tn-grip) {
+.tn-pane.lone:not(.pip, .glimpse):has(> .tn-body > .tv > .tv-dock > .sf-dock.sf-chat-reader[data-surface='omp.session']) > :is(.tn-head, .tn-grip) {
 	display: none;
 }
 
@@ -1090,7 +1092,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 }
 
 [data-role='omp.composer.bar'] > [data-role='omp.composer.model']:is(:hover, :focus-visible),
-.tn-pane:has(.sf-picker.at-composer:not([data-role='claude.effort.popover']) .pk-scopes) [data-role='omp.composer.bar'] > [data-role='omp.composer.model'] {
+.tv-dock:has(~ .tv-layer .sf-picker.at-composer:not([data-role='claude.effort.popover']) .pk-scopes) [data-role='omp.composer.bar'] > [data-role='omp.composer.model'] {
 	background: var(--raise);
 	color: var(--t1);
 }
@@ -1161,7 +1163,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 }
 
 [data-role='claude.effort.trigger']:hover,
-.tn-pane:has([data-role='claude.effort.popover']) [data-role='claude.effort.trigger'] {
+.tv-dock:has(~ .tv-layer [data-role='claude.effort.popover']) [data-role='claude.effort.trigger'] {
 	color: var(--t1);
 	background: var(--raise);
 }
@@ -1477,7 +1479,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 
 .sf-dock[data-surface='omp.session']:has([data-role='claude.effort']) [data-role='omp.composer.model'] > [data-role='omp.composer.model.effort'],
 .sf-dock[data-surface='omp.session']:has([data-role='claude.effort']) [data-role='omp.composer.bar'] > [data-role='omp.composer.effort'],
-.tn-pane:has([data-role='claude.effort']) .sf-picker.at-composer:not([data-role='claude.effort.popover']) .pk-level {
+.tv-dock:has([data-role='claude.effort']) ~ .tv-layer .sf-picker.at-composer:not([data-role='claude.effort.popover']) .pk-level {
 	display: none;
 }
 
@@ -1487,7 +1489,7 @@ html.lay-rail.tabs-v:not(.tabs-auto, .tn-phone):has(#widgetbar:not(.editing) .wg
 
 
 /* Docked task banners normally cover Chapters and the transcript controls. */
-html:has(#panel .tn-pane.edge-r [data-role='claude.rail']) #banners.tn-bn-stack {
+#panel:has(> .tn-stage > .tn-pane.edge-r:not(.off) > .tn-body > .tv > .tv-cover > .sf-main > [data-role='claude.rail']) ~ #banners.tn-bn-stack {
 	top: auto;
 	bottom: 48px;
 }
