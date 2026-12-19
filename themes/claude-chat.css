@@ -10,6 +10,12 @@
 	--claude-project-row: 38px;
 }
 
+/* The composer moves visually, but its slot stays in the flow. Reserve the
+   same offset before any startup notices that follow the welcome card. */
+.sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] > [data-role='omp.welcome']:not(:last-child) {
+	margin-bottom: var(--claude-home-drop);
+}
+
 /* The heading uses the welcome card's own dock slot, not a second composer. */
 .sf-main.sf-chat-reader.sf-fresh[data-surface='omp.session'] [data-role='omp.welcome.lockup'] {
 	display: flex;
